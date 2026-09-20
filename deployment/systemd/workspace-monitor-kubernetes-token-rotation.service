@@ -1,0 +1,31 @@
+[Unit]
+Description=Rotate the Workspace Monitor Kubernetes inventory credential
+After=network-online.target docker.service k3s.service
+Wants=network-online.target
+ConditionPathExists=/home/jhaynes/workspace-monitor/runtime/lab-docker/data/runtime-secrets/kubernetes_inventory_token
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/local/sbin/workspace-monitor-rotate-kubernetes-inventory-token rotate
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/jhaynes/workspace-monitor/runtime/lab-docker/data/runtime-secrets
+ReadOnlyPaths=/home/jhaynes/workspace-monitor/release
+ReadOnlyPaths=/home/jhaynes/workspace-monitor/runtime/lab-docker/.env
+ReadOnlyPaths=/home/jhaynes/workspace-monitor/runtime/lab-docker/portal-revision
+ReadOnlyPaths=/etc/rancher/k3s
+ReadOnlyPaths=/var/lib/rancher/k3s/server/tls/server-ca.crt
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER
+

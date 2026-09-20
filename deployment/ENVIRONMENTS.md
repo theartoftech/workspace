@@ -149,7 +149,29 @@ ssh -t jhaynes@192.168.86.246 \
   "sudo sh -c 'mkdir -p /home/jhaynes/workspace-monitor/runtime/lab-docker/data/runtime-secrets && k3s kubectl --namespace monitoring create token workspace-monitor-inventory --duration=168h | install -o 10001 -g 10001 -m 0400 /dev/stdin /home/jhaynes/workspace-monitor/runtime/lab-docker/data/runtime-secrets/kubernetes_inventory_token'"
 ```
 
-The Compose profile connects to `https://192.168.86.246:6443`, an address present in the lab k3s API certificate, and mounts its server CA from `/var/lib/rancher/k3s/server/tls/server-ca.crt`. If the host address changes, set `KUBERNETES_API_URL` to a DNS name or IP present in that certificate and override `KUBERNETES_HOST_CA_FILE` only when the reviewed server path differs. Do not disable TLS verification or use `host.docker.internal`, which is not covered by the lab certificate. Renew the token before expiry and restart only `inventory-api` so it rereads the file. An expired or rejected token becomes an explicit unavailable source and cannot turn workload health green.
+The Compose profile connects to `https://192.168.86.246:6443`, an address present in the lab k3s API certificate, and mounts its server CA from `/var/lib/rancher/k3s/server/tls/server-ca.crt`. If the host address changes, set `KUBERNETES_API_URL` to a DNS name or IP present in that certificate and override `KUBERNETES_HOST_CA_FILE` only when the reviewed server path differs. Do not disable TLS verification or use `host.docker.internal`, which is not covered by the lab certificate. An expired or rejected token becomes an explicit unavailable source and cannot turn workload health green.
+
+Install the versioned automatic renewal service only after reviewing its non-mutating plan:
+
+```sh
+sudo ./deployment/scripts/install-kubernetes-token-rotation.sh plan
+sudo ./deployment/scripts/install-kubernetes-token-rotation.sh install \
+  --confirm-install lab-docker
+sudo ./deployment/scripts/install-kubernetes-token-rotation.sh verify
+```
+
+The persistent systemd timer checks daily, but `rotate` is a non-mutating no-op until the current seven-day credential reaches age five days. A due run validates the approved allow/deny RBAC contract, mints and live-validates a replacement without exposing it, atomically replaces the file, recreates only `inventory-api`, and verifies the mounted credential from inside that container. Pre-replacement failure leaves the current file and container untouched. A later failure restores the previous file and attempts a scoped recreation. The timer never deploys the portal, changes Cloudflare, modifies monitored workloads, or expands Kubernetes permissions.
+
+Read-only operator checks:
+
+```sh
+sudo /usr/local/sbin/workspace-monitor-rotate-kubernetes-inventory-token verify
+systemctl status workspace-monitor-kubernetes-token-rotation.timer --no-pager
+systemctl status workspace-monitor-kubernetes-token-rotation.service --no-pager
+journalctl -u workspace-monitor-kubernetes-token-rotation.service -n 50 --no-pager
+```
+
+The host uses the direct Snap-packaged Compose executable rather than `/snap/bin/docker-compose`; the launcher requires capabilities intentionally absent from the hardened service. A failed run is visible in systemd and retains recovery evidence only while needed for rollback. Never paste token contents into diagnostics or delete `.next`, `.previous`, or `.rotation.lock` artifacts without first determining whether a rotation process is active and which file is the last validated credential.
 
 ### Portfolio request metrics prerequisite
 

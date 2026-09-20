@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily check for Workspace Monitor Kubernetes inventory credential rotation
+
+[Timer]
+OnBootSec=15min
+OnCalendar=*-*-* 03:17:00
+RandomizedDelaySec=30min
+Persistent=true
+Unit=workspace-monitor-kubernetes-token-rotation.service
+
+[Install]
+WantedBy=timers.target

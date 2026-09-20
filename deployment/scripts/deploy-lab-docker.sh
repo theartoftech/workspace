@@ -233,6 +233,10 @@ sync_and_run_remote() {
             deploy/inventory-api \
             deploy/kubernetes \
             deployment/scripts/deploy-lab-docker.sh \
+            deployment/scripts/rotate-kubernetes-inventory-token.sh \
+            deployment/scripts/install-kubernetes-token-rotation.sh \
+            deployment/systemd \
+            deployment/ENVIRONMENTS.md \
             deployment/PORTAL_ROLLBACK.md \
             deploy/compose/lab-observability \
             probes/internal/config.yaml

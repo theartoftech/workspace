@@ -523,6 +523,10 @@ fi
             self.assertTrue(any(path.endswith("catalog/services.json") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deploy/portal/Dockerfile") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deploy/inventory-api/Dockerfile") for path in synchronized_paths))
+            self.assertTrue(any(path.endswith("deployment/scripts/rotate-kubernetes-inventory-token.sh") for path in synchronized_paths))
+            self.assertTrue(any(path.endswith("deployment/scripts/install-kubernetes-token-rotation.sh") for path in synchronized_paths))
+            self.assertTrue(any(path.endswith("deployment/systemd/workspace-monitor-kubernetes-token-rotation.service") for path in synchronized_paths))
+            self.assertTrue(any(path.endswith("deployment/systemd/workspace-monitor-kubernetes-token-rotation.timer") for path in synchronized_paths))
             forbidden_parts = ("/.git/", "/node_modules/", "/dist/", "/coverage/", "/runtime/")
             for path in synchronized_paths:
                 normalized_path = f"/{path.removeprefix('./')}"
