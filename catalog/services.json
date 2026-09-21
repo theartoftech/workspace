@@ -53,6 +53,31 @@
           "kind": "Deployment",
           "namespace": "cpq-test",
           "name": "application"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "cpq-test-services",
+          "name": "email-api"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "cpq-test-services",
+          "name": "email-worker"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "cpq-test-services",
+          "name": "document-api"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "cpq-test-services",
+          "name": "document-worker"
+        },
+        {
+          "kind": "StatefulSet",
+          "namespace": "cpq-test-services",
+          "name": "rabbitmq"
         }
       ],
       "probes": [
@@ -127,6 +152,11 @@
         {
           "kind": "Deployment",
           "namespace": "cpq-test",
+          "name": "mailpit"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "cpq-test-services",
           "name": "mailpit"
         }
       ],

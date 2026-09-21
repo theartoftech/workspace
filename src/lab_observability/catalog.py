@@ -47,6 +47,7 @@ class VantagePoint(StrEnum):
 
 class WorkloadKind(StrEnum):
     DEPLOYMENT = "Deployment"
+    STATEFUL_SET = "StatefulSet"
     POD = "Pod"
 
 

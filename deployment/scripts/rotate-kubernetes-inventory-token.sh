@@ -112,7 +112,10 @@ validate_rbac() {
     local allowed=(
         "list|deployments|default"
         "list|deployments|cpq-test"
+        "list|deployments|cpq-test-services"
+        "list|statefulsets|cpq-test-services"
         "get|pods/log|default"
+        "get|pods/log|cpq-test-services"
         "list|nodes|"
     )
     local denied=(
@@ -123,6 +126,7 @@ validate_rbac() {
         "create|pods/exec|default"
         "create|pods/attach|default"
         "list|secrets|default"
+        "list|secrets|cpq-test-services"
     )
     local check
     for check in "${allowed[@]}"; do

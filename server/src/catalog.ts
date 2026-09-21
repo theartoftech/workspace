@@ -16,7 +16,7 @@ export interface CatalogProbeDefinition {
 }
 
 export interface CatalogWorkloadDefinition {
-  readonly kind: "Deployment" | "Pod";
+  readonly kind: "Deployment" | "StatefulSet" | "Pod";
   readonly namespace: string;
   readonly name: string;
 }
@@ -111,7 +111,7 @@ function parseWorkload(value: unknown, serviceIndex: number, workloadIndex: numb
   const context = `services[${serviceIndex}].workloads[${workloadIndex}]`;
   const raw = record(value, context);
   return {
-    kind: oneOf(raw.kind, ["Deployment", "Pod"] as const, `${context}.kind`),
+    kind: oneOf(raw.kind, ["Deployment", "StatefulSet", "Pod"] as const, `${context}.kind`),
     namespace: text(raw.namespace, `${context}.namespace`),
     name: text(raw.name, `${context}.name`)
   };

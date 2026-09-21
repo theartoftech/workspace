@@ -36,6 +36,35 @@ describe("Kubernetes health adapter", () => {
     })]);
   });
 
+  it("normalizes a StatefulSet and requests its apps API resource", async () => {
+    let requestedUrl = "";
+    const client: JsonHttpClient = {
+      async getJson(url): Promise<unknown> {
+        requestedUrl = url;
+        return {
+          kind: "StatefulSet",
+          metadata: { name: "rabbitmq", namespace: "cpq-test-services" },
+          spec: { replicas: 1, template: { spec: { containers: [{ name: "rabbitmq", image: "rabbitmq:4.1.4-management" }] } } },
+          status: { readyReplicas: 1 }
+        };
+      }
+    };
+    const catalog: CatalogDefinition = {
+      ...catalogFixture,
+      services: [{
+        ...catalogFixture.services[0]!,
+        id: "cpq-test",
+        environment: "test",
+        workloads: [{ kind: "StatefulSet", namespace: "cpq-test-services", name: "rabbitmq" }]
+      }]
+    };
+
+    const result = await new KubernetesAdapter({ apiUrl: "https://kube.test/", bearerToken: "token", toolUrl: "/", staleAfterSeconds: 180, client }).collect(catalog);
+
+    expect(result.observations[0]).toMatchObject({ serviceId: "cpq-test", state: "healthy", ready: 1, desired: 1, version: "4.1.4-management" });
+    expect(requestedUrl).toContain("/apis/apps/v1/namespaces/cpq-test-services/statefulsets/rabbitmq");
+  });
+
   it("reports paused and malformed workloads explicitly", async () => {
     const paused: JsonHttpClient = {
       async getJson(): Promise<unknown> {

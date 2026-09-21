@@ -31,6 +31,23 @@ class CatalogContractTests(unittest.TestCase):
         self.assertEqual(demo.workloads[0].kind, WorkloadKind.DEPLOYMENT)
         self.assertEqual(demo.workloads[0].namespace, "default")
         self.assertEqual(demo.workloads[0].name, "application")
+        test = next(service for service in catalog.services if service.service_id == "cpq-test")
+        self.assertEqual(
+            {(workload.kind, workload.namespace, workload.name) for workload in test.workloads},
+            {
+                (WorkloadKind.DEPLOYMENT, "cpq-test", "application"),
+                (WorkloadKind.DEPLOYMENT, "cpq-test-services", "email-api"),
+                (WorkloadKind.DEPLOYMENT, "cpq-test-services", "email-worker"),
+                (WorkloadKind.DEPLOYMENT, "cpq-test-services", "document-api"),
+                (WorkloadKind.DEPLOYMENT, "cpq-test-services", "document-worker"),
+                (WorkloadKind.STATEFUL_SET, "cpq-test-services", "rabbitmq"),
+            },
+        )
+        mailpit = next(service for service in catalog.services if service.service_id == "mailpit")
+        self.assertIn(
+            (WorkloadKind.DEPLOYMENT, "cpq-test-services", "mailpit"),
+            {(workload.kind, workload.namespace, workload.name) for workload in mailpit.workloads},
+        )
 
     def test_catalog_covers_each_probe_vantage_point(self) -> None:
         catalog = Catalog.from_path(self.catalog_path)
@@ -106,7 +123,7 @@ class CatalogContractTests(unittest.TestCase):
 
     def test_unknown_workload_kind_is_rejected(self) -> None:
         raw = json.loads(self.catalog_path.read_text(encoding="utf-8"))
-        raw["services"][0]["workloads"][0]["kind"] = "StatefulSet"
+        raw["services"][0]["workloads"][0]["kind"] = "DaemonSet"
 
         with self.assertRaisesRegex(CatalogValidationError, "workload.*kind|unsupported value"):
             Catalog.from_dict(raw)

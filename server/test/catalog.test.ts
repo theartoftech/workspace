@@ -24,6 +24,19 @@ describe("inventory catalog adapter", () => {
       namespace: "default",
       name: "application"
     });
+    expect(catalog.services.find((service) => service.id === "cpq-test")?.workloads).toEqual(expect.arrayContaining([
+      { kind: "Deployment", namespace: "cpq-test", name: "application" },
+      { kind: "Deployment", namespace: "cpq-test-services", name: "email-api" },
+      { kind: "Deployment", namespace: "cpq-test-services", name: "email-worker" },
+      { kind: "Deployment", namespace: "cpq-test-services", name: "document-api" },
+      { kind: "Deployment", namespace: "cpq-test-services", name: "document-worker" },
+      { kind: "StatefulSet", namespace: "cpq-test-services", name: "rabbitmq" }
+    ]));
+    expect(catalog.services.find((service) => service.id === "mailpit")?.workloads).toContainEqual({
+      kind: "Deployment",
+      namespace: "cpq-test-services",
+      name: "mailpit"
+    });
     expect(catalog.services.find((service) => service.id === "portfolio")?.workloads).toContainEqual({
       kind: "Deployment",
       namespace: "public-site",
@@ -82,6 +95,8 @@ describe("inventory catalog adapter", () => {
     expect(() => parseCatalog({ catalogVersion: 1, services: [{ ...raw.services[0], probes: [{ ...raw.services[0].probes[0], url: "ftp://example.test/x" }] }] })).toThrow("HTTP");
     expect(() => parseCatalog({ catalogVersion: 1, services: [{ ...raw.services[0], probes: [{ ...raw.services[0].probes[0], url: "https://example.test/x?api_key=secret" }] }] })).toThrow("sensitive");
     expect(() => parseCatalog({ catalogVersion: 1, services: [raw.services[0], raw.services[0]] })).toThrow("unique");
+    expect(parseCatalog({ catalogVersion: 1, services: [{ ...raw.services[0], workloads: [{ kind: "StatefulSet", namespace: "test", name: "broker" }] }] }).services[0]?.workloads[0]?.kind).toBe("StatefulSet");
+    expect(() => parseCatalog({ catalogVersion: 1, services: [{ ...raw.services[0], workloads: [{ kind: "DaemonSet", namespace: "test", name: "agent" }] }] })).toThrow("unsupported");
   });
 
   it("maps catalog file and JSON failures explicitly", async () => {

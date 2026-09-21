@@ -141,6 +141,46 @@ describe("bounded Kubernetes log and event correlation", () => {
     expect(urls.some((url) => url.includes("/deployments/"))).toBe(false);
   });
 
+  it("resolves StatefulSet pods through the StatefulSet selector", async () => {
+    const urls: string[] = [];
+    const statefulCatalog: CatalogDefinition = {
+      ...catalog,
+      services: [{
+        ...catalog.services[0]!,
+        id: "cpq-test",
+        environment: "test",
+        workloads: [{ kind: "StatefulSet", namespace: "cpq-test-services", name: "rabbitmq" }]
+      }]
+    };
+    const json: JsonHttpClient = {
+      getJson(url): Promise<unknown> {
+        urls.push(url);
+        if (url.includes("/statefulsets/rabbitmq")) return Promise.resolve({ spec: { selector: { matchLabels: { app: "rabbitmq" } } } });
+        if (url.includes("/pods?")) return Promise.resolve({
+          metadata: {},
+          items: [
+            { metadata: { name: "rabbitmq-0", namespace: "cpq-test-services", labels: { app: "rabbitmq" } }, spec: { containers: [{ name: "rabbitmq" }] }, status: { containerStatuses: [{ name: "rabbitmq", restartCount: 0 }] } },
+            { metadata: { name: "unrelated", namespace: "cpq-test-services", labels: { app: "other" } }, spec: { containers: [{ name: "other" }] }, status: { containerStatuses: [] } }
+          ]
+        });
+        if (url.includes("/events?")) return Promise.resolve({ metadata: {}, items: [] });
+        throw new Error(`Unexpected JSON URL: ${url}`);
+      }
+    };
+    const text: TextHttpClient = {
+      getText(url): Promise<string> {
+        urls.push(url);
+        return Promise.resolve("2026-08-14T16:59:00.000Z INFO broker ready");
+      }
+    };
+    const result = await new KubernetesLogReader({ apiUrl: "https://kube.test", bearerToken: "token", catalog: statefulCatalog, jsonClient: json, textClient: text, now: () => new Date("2026-08-14T17:00:00.000Z") })
+      .getLogs({ ...query, environment: "test", serviceId: "cpq-test" });
+
+    expect(result.pods).toEqual([{ namespace: "cpq-test-services", name: "rabbitmq-0", containers: ["rabbitmq"], restartCount: 0 }]);
+    expect(urls.some((url) => url.includes("/statefulsets/rabbitmq"))).toBe(true);
+    expect(urls.some((url) => url.includes("/deployments/rabbitmq"))).toBe(false);
+  });
+
   it("keeps valid logs and events when one container stream fails", async () => {
     const fake = clients(true);
     const reader = new KubernetesLogReader({ apiUrl: "https://kube.test", bearerToken: "token", catalog, jsonClient: fake.json, textClient: fake.text, now: () => new Date("2026-08-14T17:00:00.000Z") });

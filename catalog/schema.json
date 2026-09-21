@@ -45,7 +45,7 @@
       "additionalProperties": false,
       "required": ["kind", "namespace", "name"],
       "properties": {
-        "kind": { "enum": ["Deployment", "Pod"] },
+        "kind": { "enum": ["Deployment", "StatefulSet", "Pod"] },
         "namespace": { "$ref": "#/$defs/identifier" },
         "name": { "$ref": "#/$defs/identifier" }
       }

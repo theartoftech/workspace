@@ -181,11 +181,15 @@ class KubernetesInventoryTokenRotationTests(unittest.TestCase):
             self.assertFalse(Path(f"{harness.token}.next").exists())
             self.assertFalse(Path(f"{harness.token}.previous").exists())
             commands = harness.log.read_text(encoding="utf-8")
-            for operation in ("list deployments", "get pods/log", "list nodes"):
+            for operation in ("list deployments", "list statefulsets", "get pods/log", "list nodes"):
                 self.assertIn(operation, commands)
             for operation in ("create deployments", "patch deployments", "delete deployments", "create pods/exec", "create pods/attach", "list secrets"):
                 self.assertIn(operation, commands)
             self.assertIn("--force-recreate inventory-api", commands)
+            self.assertIn("list deployments -n cpq-test-services", commands)
+            self.assertIn("list statefulsets -n cpq-test-services", commands)
+            self.assertIn("get pods/log -n cpq-test-services", commands)
+            self.assertIn("list secrets -n cpq-test-services", commands)
             self.assertNotIn(" portal", commands)
             self.assertIn("Bearer new-token", harness.curl_input.read_text(encoding="utf-8"))
             self.assertNotIn("new-token", commands)

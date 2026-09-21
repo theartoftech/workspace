@@ -1,6 +1,6 @@
 # ADR 0004: Bounded read-only Kubernetes topology
 
-- Status: Accepted, deployed, and user-verified on 2026-08-14
+- Status: Accepted, deployed, and user-verified on 2026-08-14; amended for `cpq-test-services` on 2026-09-20
 - Date: 2026-08-14
 
 ## Decision
@@ -13,7 +13,7 @@ The browser validates the typed response, limits rendering to 25 resources per p
 
 ## Access boundary
 
-Namespaced `get`/`list` permissions are granted through RoleBindings only in `default`, `cpq-test`, and `public-site`. Cluster access is limited to read-only Node inventory and `get` for those named Namespaces. Create, update, patch, delete, and watch permissions are absent. Credentials remain server-side in the existing protected token file.
+Namespaced `get`/`list` permissions are granted through RoleBindings only in `default`, `cpq-test`, `cpq-test-services`, and `public-site`. Cluster access is limited to read-only Node inventory and `get` for those named Namespaces. Create, update, patch, delete, and watch permissions are absent. Credentials remain server-side in the existing protected token file.
 
 ## Failure behavior
 

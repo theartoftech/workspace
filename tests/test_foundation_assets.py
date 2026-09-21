@@ -86,14 +86,15 @@ class InventoryReaderRbacTests(unittest.TestCase):
         self.assertIn("name: workspace-monitor-inventory", manifest)
         self.assertIn('verbs: ["get", "list"]', manifest)
         self.assertNotRegex(manifest, r'(?m)verbs:.*(?:create|update|patch|delete|watch)')
-        self.assertIn('resourceNames: ["default", "cpq-test", "public-site"]', manifest)
+        self.assertIn('resourceNames: ["default", "cpq-test", "cpq-test-services", "public-site"]', manifest)
         for resource in ("statefulsets", "services", "persistentvolumeclaims", "events", "ingresses", "nodes", "namespaces"):
             self.assertIn(resource, manifest)
         self.assertIn('resources: ["pods/log"]', manifest)
         self.assertRegex(manifest, r'resources: \["pods/log"\]\s+verbs: \["get"\]')
-        self.assertEqual(manifest.count("kind: RoleBinding"), 3)
+        self.assertEqual(manifest.count("kind: RoleBinding"), 4)
         self.assertIn("namespace: default", manifest)
         self.assertIn("namespace: cpq-test", manifest)
+        self.assertIn("namespace: cpq-test-services", manifest)
         self.assertIn("namespace: public-site", manifest)
 
 

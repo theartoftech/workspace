@@ -123,7 +123,7 @@ To change or revoke a role, replace the file atomically and restart only `invent
 
 ### Required live Kubernetes evidence
 
-The portal can still explain partial data without Kubernetes credentials, but deployment verification requires live topology and Sprint 6 log evidence. First review `deploy/kubernetes/inventory-reader-rbac.yaml`. It grants `get`/`list` only for topology resources inside the catalog namespaces `default`, `cpq-test`, and `public-site`, plus `get` only on the `pods/log` subresource in those same namespaces. Namespace reads are name-restricted, and cluster scope is limited to read-only node inventory. Mutation, pod exec/attach, and watch permissions are deliberately absent.
+The portal can still explain partial data without Kubernetes credentials, but deployment verification requires live topology and Sprint 6 log evidence. First review `deploy/kubernetes/inventory-reader-rbac.yaml`. It grants `get`/`list` only for topology resources inside the catalog namespaces `default`, `cpq-test`, `cpq-test-services`, and `public-site`, plus `get` only on the `pods/log` subresource in those same namespaces. Namespace reads are name-restricted, and cluster scope is limited to read-only node inventory. Mutation, pod exec/attach, Secret access, and watch permissions are deliberately absent.
 
 Applying RBAC is a separate, explicit cluster mutation and is not performed by the deployment script. Apply the reviewed manifest from the workspace before deploying the monitoring release, because the deployment verifier requires live topology and log evidence:
 
@@ -140,9 +140,13 @@ ssh -t jhaynes@192.168.86.246 \
   'sudo k3s kubectl auth can-i --as=system:serviceaccount:monitoring:workspace-monitor-inventory list nodes'
 ssh -t jhaynes@192.168.86.246 \
   'sudo k3s kubectl auth can-i --as=system:serviceaccount:monitoring:workspace-monitor-inventory get pods/log -n default'
+ssh -t jhaynes@192.168.86.246 \
+  'sudo k3s kubectl auth can-i --as=system:serviceaccount:monitoring:workspace-monitor-inventory list statefulsets -n cpq-test-services'
+ssh -t jhaynes@192.168.86.246 \
+  'sudo k3s kubectl auth can-i --as=system:serviceaccount:monitoring:workspace-monitor-inventory get pods/log -n cpq-test-services'
 ```
 
-All three authorization checks must return `yes`. Mutation checks such as `create`, `update`, `patch`, and `delete`, and access checks for `pods/exec` and `pods/attach`, must remain `no`. Issue a bounded token and install it so only the inventory container UID can read it:
+All five authorization checks must return `yes`. Mutation checks such as `create`, `update`, `patch`, and `delete`, and access checks for `pods/exec`, `pods/attach`, and Secrets must remain `no`. Issue a bounded token and install it so only the inventory container UID can read it:
 
 ```sh
 ssh -t jhaynes@192.168.86.246 \

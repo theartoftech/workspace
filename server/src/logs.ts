@@ -136,12 +136,12 @@ function parsePod(value: Record<string, unknown>, fallbackNamespace: string): Di
   return { namespace, name: metadata.name, containers, restartCount, labels, restartedContainers };
 }
 
-function selector(value: unknown): Readonly<Record<string, string>> {
-  const raw = record(value, "Deployment");
+function selector(value: unknown, workloadKind: "Deployment" | "StatefulSet"): Readonly<Record<string, string>> {
+  const raw = record(value, workloadKind);
   const labels = nested(nested(raw, "spec"), "selector").matchLabels;
-  if (typeof labels !== "object" || labels === null || Array.isArray(labels)) throw new UpstreamError("malformed", "Kubernetes Deployment selector.matchLabels is missing");
+  if (typeof labels !== "object" || labels === null || Array.isArray(labels)) throw new UpstreamError("malformed", `Kubernetes ${workloadKind} selector.matchLabels is missing`);
   const parsed = Object.fromEntries(Object.entries(labels as Record<string, unknown>).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
-  if (Object.keys(parsed).length === 0) throw new UpstreamError("malformed", "Kubernetes Deployment selector.matchLabels is empty");
+  if (Object.keys(parsed).length === 0) throw new UpstreamError("malformed", `Kubernetes ${workloadKind} selector.matchLabels is empty`);
   return parsed;
 }
 
@@ -299,8 +299,9 @@ export class KubernetesLogReader implements LogReader {
       const matches = await mapConcurrent(service.workloads, this.options.concurrency, async (workload): Promise<readonly DiscoveredPod[]> => {
         const pods = byNamespace.get(workload.namespace) ?? [];
         if (workload.kind === "Pod") return pods.filter((pod) => pod.name === workload.name);
-        const payload = await this.options.jsonClient.getJson(`${root}/apis/apps/v1/namespaces/${encodeURIComponent(workload.namespace)}/deployments/${encodeURIComponent(workload.name)}`, { headers });
-        const labels = selector(payload);
+        const resource = workload.kind === "Deployment" ? "deployments" : "statefulsets";
+        const payload = await this.options.jsonClient.getJson(`${root}/apis/apps/v1/namespaces/${encodeURIComponent(workload.namespace)}/${resource}/${encodeURIComponent(workload.name)}`, { headers });
+        const labels = selector(payload, workload.kind);
         return pods.filter((pod) => matchesSelector(pod, labels));
       });
       const unique = new Map(matches.flat().map((pod) => [`${pod.namespace}/${pod.name}`, pod] as const));

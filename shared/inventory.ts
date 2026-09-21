@@ -28,7 +28,7 @@ export interface ProbeInventory {
 }
 
 export interface WorkloadInventory {
-  readonly kind: "Deployment" | "Pod";
+  readonly kind: "Deployment" | "StatefulSet" | "Pod";
   readonly namespace: string;
   readonly name: string;
   readonly state: HealthState;

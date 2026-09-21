@@ -1,6 +1,6 @@
 # ADR 0006: Bounded Kubernetes log and event correlation
 
-- Status: Accepted, deployed, and user-verified
+- Status: Accepted, deployed, and user-verified; amended for StatefulSet correlation on 2026-09-20
 - Date: 2026-08-14
 - Sprint: 6 — Logs and event correlation
 
@@ -12,7 +12,7 @@ Operators could see a failed probe, incident, performance signal, or Kubernetes 
 
 The lab implementation reads current and, when a restart is observed, previous container logs directly from the Kubernetes Pod Log API. It is an ephemeral diagnostic source, not a durable log backend. A future cloud or production design must separately select aggregation, indexing, retention, storage, backup, and failure-domain behavior.
 
-`GET /api/v1/logs` accepts one catalog service, an operator environment, one of four fixed ranges, and optional exact pod, severity, text, and correlation filters. The server derives namespaces and workloads only from the catalog, resolves Deployment selectors itself, and constructs every Kubernetes path and query parameter. Browser input cannot supply a namespace, label selector, arbitrary Kubernetes path, tail size, byte limit, or concurrency value.
+`GET /api/v1/logs` accepts one catalog service, an operator environment, one of four fixed ranges, and optional exact pod, severity, text, and correlation filters. The server derives namespaces and workloads only from the catalog, resolves Deployment and StatefulSet selectors itself, and constructs every Kubernetes path and query parameter. Browser input cannot supply a namespace, label selector, arbitrary Kubernetes path, tail size, byte limit, or concurrency value.
 
 The reader caps discovery at 8 pods, current/previous container reads at 16 streams, upstream text at 64 KiB per stream, returned lines at 500, events at 5 per Kubernetes object and 50 overall, list calls at 200 pods/100 events, and concurrency at 4 by default. The existing upstream deadline applies through each response body. Results declare the enforced limits and truncation.
 
@@ -22,7 +22,7 @@ Service detail, performance correlation, and incident detail link to the log wor
 
 ## Access boundary
 
-The existing service account gains only `get` for the `pods/log` subresource through the ClusterRole already RoleBound in `default`, `cpq-test`, and `public-site`. It does not gain exec, attach, create, update, patch, delete, or watch. Cluster-level permissions do not change. The protected token and CA stay mounted only in the server container and never enter an environment variable, archive, browser response, diagnostic bundle, or command output.
+The existing service account gains only `get` for the `pods/log` subresource through the ClusterRole RoleBound in `default`, `cpq-test`, `cpq-test-services`, and `public-site`. It does not gain exec, attach, create, update, patch, delete, or watch. Cluster-level permissions do not change. The protected token and CA stay mounted only in the server container and never enter an environment variable, archive, browser response, diagnostic bundle, or command output.
 
 The deployment script never applies RBAC. An operator must separately review and apply the manifest and verify positive `pods/log` plus negative mutation/exec/attach checks before deployment.
 

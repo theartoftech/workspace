@@ -47,21 +47,21 @@ function containerImage(spec: Record<string, unknown>, context: string): string 
   return imageVersion(container.image);
 }
 
-function parseDeployment(value: unknown): ParsedWorkload {
-  const raw = record(value, "Deployment");
-  const metadata = record(raw.metadata, "Deployment metadata");
-  if (typeof metadata.name !== "string" || typeof metadata.namespace !== "string") throw new UpstreamError("malformed", "Kubernetes returned malformed Deployment metadata");
-  const spec = record(raw.spec, "Deployment spec");
-  const status = record(raw.status, "Deployment status");
+function parseReplicaWorkload(value: unknown, kind: "Deployment" | "StatefulSet"): ParsedWorkload {
+  const raw = record(value, kind);
+  const metadata = record(raw.metadata, `${kind} metadata`);
+  if (typeof metadata.name !== "string" || typeof metadata.namespace !== "string") throw new UpstreamError("malformed", `Kubernetes returned malformed ${kind} metadata`);
+  const spec = record(raw.spec, `${kind} spec`);
+  const status = record(raw.status, `${kind} status`);
   const desired = optionalNumber(spec.replicas);
   const ready = optionalNumber(status.readyReplicas) ?? 0;
   let state: HealthState;
-  if (spec.paused === true) state = "paused";
+  if (kind === "Deployment" && spec.paused === true) state = "paused";
   else if (desired === null) state = "unknown";
   else if (desired > 0 && ready >= desired) state = "healthy";
   else if (desired > 0 && ready === 0) state = "failing";
   else state = "degraded";
-  return { state, ready, desired, version: containerImage(spec, "Deployment") };
+  return { state, ready, desired, version: containerImage(spec, kind) };
 }
 
 function parsePod(value: unknown): ParsedWorkload {
@@ -97,9 +97,9 @@ function workloadUrl(apiUrl: string, workload: CatalogWorkloadDefinition): strin
   const root = apiUrl.replace(/\/$/u, "");
   const namespace = encodeURIComponent(workload.namespace);
   const name = encodeURIComponent(workload.name);
-  return workload.kind === "Deployment"
-    ? `${root}/apis/apps/v1/namespaces/${namespace}/deployments/${name}`
-    : `${root}/api/v1/namespaces/${namespace}/pods/${name}`;
+  if (workload.kind === "Pod") return `${root}/api/v1/namespaces/${namespace}/pods/${name}`;
+  const resource = workload.kind === "Deployment" ? "deployments" : "statefulsets";
+  return `${root}/apis/apps/v1/namespaces/${namespace}/${resource}/${name}`;
 }
 
 async function mapConcurrent<Input, Output>(items: readonly Input[], concurrency: number, mapper: (item: Input) => Promise<Output>): Promise<readonly Output[]> {
@@ -137,7 +137,7 @@ export class KubernetesAdapter implements SourceCollector {
       const payload = await this.options.client.getJson(workloadUrl(this.options.apiUrl, workload), {
         headers: { Authorization: `Bearer ${this.options.bearerToken}`, Accept: "application/json" }
       });
-      const parsed = workload.kind === "Deployment" ? parseDeployment(payload) : parsePod(payload);
+      const parsed = workload.kind === "Pod" ? parsePod(payload) : parseReplicaWorkload(payload, workload.kind);
       return {
         serviceId,
         workloadKey: `${workload.kind}:${workload.namespace}:${workload.name}`,
