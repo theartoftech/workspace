@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-25",
+  "story": "WM-19 / CO-03.01",
+  "subtasks": [
+    "WM-68",
+    "WM-69",
+    "WM-70",
+    "WM-71"
+  ],
+  "scope": "Uncommitted application packaging and offline verification only; no installation or human acceptance",
+  "baseline_commit": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+  "helm": {
+    "version": "v4.3.2+g8346aaa",
+    "release": "https://github.com/helm/helm/releases/tag/v4.3.2",
+    "darwin_arm64_archive_sha256": "6f3421de3a8cc2ac578c8cfb33b8edde290dde2871bc1bab12e24f2e5caeaa90"
+  },
+  "tdd": {
+    "initial_chart": {
+      "tests": 9,
+      "failures": 7
+    },
+    "malformed_image_followup": {
+      "tests": 11,
+      "failures": 2
+    },
+    "diagnostic_canary_followup": {
+      "tests": 11,
+      "failures": 4
+    }
+  },
+  "verification": {
+    "guarded_schema_lint_render_policy": {
+      "tests": 13,
+      "exit": 0
+    },
+    "strict_lint": {
+      "exit": 0
+    },
+    "pyright_new_guard_and_test": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "local_package": {
+      "exit": 0,
+      "members": [
+        "workspace-monitor/Chart.yaml",
+        "workspace-monitor/values.yaml",
+        "workspace-monitor/values.schema.json",
+        "workspace-monitor/templates/_helpers.tpl",
+        "workspace-monitor/templates/api.yaml",
+        "workspace-monitor/templates/persistence.yaml",
+        "workspace-monitor/templates/portal-config.yaml",
+        "workspace-monitor/templates/portal.yaml",
+        "workspace-monitor/templates/serviceaccounts.yaml",
+        "workspace-monitor/templates/services.yaml",
+        "workspace-monitor/README.md",
+        "workspace-monitor/values-local.yaml"
+      ]
+    },
+    "source_package_render_equal": true
+  },
+  "artifact": {
+    "path": "/private/tmp/wm-sprint1-chart-artifacts/workspace-monitor-0.1.0.tgz",
+    "sha256": "3bb655c4ca5e697b6d0c95e693178a411be6cbfcd3218c8de1643c3ebaea1fb3",
+    "published": false
+  },
+  "render_sha256": "fb3a69fcc275ac14cb04ed39e2f373859354b83209883f935e177834a3401aba",
+  "source_manifest_sha256": "5ab4bc0dd942bb4f901643252b82a80502db66bd7cb2504eb4a1a6fd74530e01",
+  "source_sha256": {
+    "deploy/helm/workspace-monitor/Chart.yaml": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496",
+    "deploy/helm/workspace-monitor/README.md": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081",
+    "deploy/helm/workspace-monitor/templates/_helpers.tpl": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e",
+    "deploy/helm/workspace-monitor/templates/api.yaml": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab",
+    "deploy/helm/workspace-monitor/templates/persistence.yaml": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf",
+    "deploy/helm/workspace-monitor/templates/portal-config.yaml": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e",
+    "deploy/helm/workspace-monitor/templates/portal.yaml": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b",
+    "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5",
+    "deploy/helm/workspace-monitor/templates/services.yaml": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168",
+    "deploy/helm/workspace-monitor/values-local.yaml": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e",
+    "deploy/helm/workspace-monitor/values.schema.json": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe",
+    "deploy/helm/workspace-monitor/values.yaml": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43",
+    "scripts/check_application_helm.py": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a",
+    "tests/test_application_helm.py": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33",
+    "package.json": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d",
+    "package-lock.json": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e"
+  },
+  "limitations": [
+    "Synthetic digest-shaped overlay inputs are not built or published application images",
+    "Only protected Secret names/keys enter manifests; existence/content/authority are not checked offline",
+    "Guard suppresses raw Helm failures because upstream schema diagnostics may echo rejected values",
+    "Partial init fails closed and requires separately authorized controlled Pod replacement",
+    "StorageClass/PV Retain and quota enforcement, image pulls, installation, runtime identity/provider/network security and persistence survival remain unverified",
+    "No supporting release, external database, Cloudflare resource, namespace, credential, listener or tunnel was provisioned"
+  ]
+}

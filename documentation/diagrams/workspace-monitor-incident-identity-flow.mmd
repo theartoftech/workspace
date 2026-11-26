@@ -1,0 +1,11 @@
+flowchart TD
+  user["User through Cloudflare Access"] --> jwt["Origin verifies JWT and exact role mapping"]
+  jwt --> audit[("Bounded authentication audit SQLite")]
+  jwt --> policy["Route, role and same-origin policy"]
+  policy --> reads["Authorized read endpoints"]
+  policy --> guard["Operator mutation with expected version"]
+  guard --> incident[("Incident SQLite state and audit")]
+  inventory["30-second inventory-health evaluation"] --> incident
+  incident --> timeline["Portal evidence and incident timeline"]
+  recovered["Health condition recovered"] --> manual["Operator resolution still required"]
+  manual --> incident

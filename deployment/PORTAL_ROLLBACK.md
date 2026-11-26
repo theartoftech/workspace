@@ -12,7 +12,9 @@ git rev-parse --verify HEAD
   --host 192.168.86.246 --ssh-user jhaynes
 ```
 
-The remote plan prints `Candidate revision: candidate-<sha256>`. Record that full value: it is derived from the exact credential-free archive sent to `cpqserver`, and the server verifies the archive digest before replacing the release directory. The deploy command packages the candidate again, so record and use the revision printed by deploy for image and rollback tracking.
+Remote plan, preflight, status, verify, and logs inspect the existing release without synchronizing source or changing permissions. Use local `plan` to validate the current worktree's Compose model; a remote plan does not certify an unpublished local candidate. A missing remote release fails explicitly and is not initialized by a read-only command.
+
+Only a separately authorized deploy packages the eligible current worktree, including tracked modifications and untracked files without staging or a commit. Deploy prints `Candidate revision: candidate-<sha256>` from the exact credential-free archive sent to `cpqserver`; record that full value for image and rollback tracking. The server verifies the archive digest before replacing the release directory. Environment variants, SQLite/database files and sidecars, secrets, and generated persistent data are excluded; the reviewed `.env.example` remains available for planning.
 
 On `cpqserver`, record the current portal and inventory API images if they are already deployed:
 

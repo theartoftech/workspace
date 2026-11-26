@@ -1,0 +1,55 @@
+# Deliberately incomplete. Supply exact images and existing protected references.
+# values-local.yaml is synthetic render input, not a runnable release.
+api:
+  image: ""
+  replicas: 1
+  strategy: Recreate
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 250m, memory: 256Mi}
+portal:
+  image: ""
+  replicas: 1
+  strategy: RollingUpdate
+  maxUnavailable: 0
+  maxSurge: 1
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+    limits: {cpu: 250m, memory: 128Mi}
+service:
+  type: ClusterIP
+ingress:
+  enabled: false
+journeys:
+  enabled: false
+autoscaling:
+  enabled: false
+pdb:
+  enabled: false
+persistence:
+  size: 1Gi
+  retain: true
+  storageClassName: ""
+authentication:
+  existingSecret: ""
+  publicOriginKey: public-origin
+  teamDomainKey: team-domain
+  audienceKey: audience
+  roleMappingKey: roles.json
+kubernetes:
+  existingSecret: ""
+  tokenKey: token
+  caKey: ca.crt
+providers:
+  kubernetes:
+    enabled: true
+    apiUrl: ""
+  gatusInternal:
+    enabled: true
+    baseUrl: ""
+  gatusPublicPath:
+    enabled: true
+    baseUrl: ""
+  prometheus:
+    enabled: true
+    baseUrl: ""

@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-portal
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wm.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.portal.replicas }}
+  strategy:
+    type: {{ .Values.portal.strategy }}
+    rollingUpdate:
+      maxUnavailable: {{ .Values.portal.maxUnavailable }}
+      maxSurge: {{ .Values.portal.maxSurge }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: portal
+  template:
+    metadata:
+      labels:
+        {{- include "wm.labels" . | nindent 8 }}
+        app.kubernetes.io/component: portal
+      annotations:
+        checksum/proxy-config: {{ include (print $.Template.BasePath "/portal-config.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ .Release.Name }}-portal
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: portal
+          image: {{ .Values.portal.image | quote }}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            {{- include "wm.container-security" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.portal.resources | nindent 12 }}
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            failureThreshold: 12
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: proxy-config, mountPath: /etc/nginx/conf.d, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+            - {name: cache, mountPath: /var/cache/nginx}
+            - {name: run, mountPath: /var/run}
+      volumes:
+        - name: proxy-config
+          configMap:
+            name: {{ .Release.Name }}-portal
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+        - name: cache
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+        - name: run
+          emptyDir: {medium: Memory, sizeLimit: 4Mi}

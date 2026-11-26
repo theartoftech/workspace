@@ -1,0 +1,25 @@
+flowchart LR
+  browser["Browser"] --> edge["Cloudflare Access and Tunnel"]
+  subgraph host["cpqserver - shared physical host"]
+    portal["Nginx and React portal"]
+    api["Node operations API"]
+    sqlite[("Incident and authentication SQLite")]
+    prom["Prometheus"]
+    grafana["Grafana"]
+    gatus["Internal and public-path Gatus"]
+    k3sApi["Read-only k3s API"]
+    exporters["Host, Docker, PostgreSQL and Portfolio exporters"]
+    workloads["CPQ, Keycloak, Mailpit, workers, RabbitMQ and PostgreSQL"]
+    erp["ERPNext Docker services and Open WebUI co-tenant"]
+    portal --> api
+    api --> sqlite
+    api --> prom
+    api --> gatus
+    api --> k3sApi
+    grafana --> prom
+    prom --> exporters
+    k3sApi -. "Inventory and log scope" .-> workloads
+    gatus --> workloads
+    gatus --> erp
+  end
+  edge --> portal

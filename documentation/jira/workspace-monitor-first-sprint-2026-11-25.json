@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-25",
+  "authorization": "Set up the first sprint with the three deployment-foundation stories",
+  "decision": "CO-D111",
+  "project": "WM",
+  "boardId": 2,
+  "sprint": {
+    "id": 78,
+    "name": "WM Sprint 1 — Deployment foundation",
+    "state": "future",
+    "goal": "Prepare a tested deployment foundation that preserves the running Compose lab: coexistence and packaging regression checks, an application-only Helm chart/local overlay, and guarded T7/Lima planning/setup tooling. Source and simulation work only; actual provisioning, live backup/restore and deployment remain separate.",
+    "startDate": null,
+    "endDate": null
+  },
+  "executionOrder": [
+    {
+      "key": "WM-13",
+      "sourceId": "CO-01.04",
+      "scope": "Compose coexistence regression checks"
+    },
+    {
+      "key": "WM-19",
+      "sourceId": "CO-03.01",
+      "scope": "Application Helm chart and local overlay"
+    },
+    {
+      "key": "WM-14",
+      "sourceId": "CO-02.01",
+      "scope": "Guarded T7/Lima planning and setup tooling"
+    }
+  ],
+  "childTasks": [
+    {
+      "key": "WM-52",
+      "parentKey": "WM-13",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-53",
+      "parentKey": "WM-13",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-54",
+      "parentKey": "WM-13",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-55",
+      "parentKey": "WM-13",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-56",
+      "parentKey": "WM-14",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-57",
+      "parentKey": "WM-14",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-58",
+      "parentKey": "WM-14",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-59",
+      "parentKey": "WM-14",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-68",
+      "parentKey": "WM-19",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-69",
+      "parentKey": "WM-19",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-70",
+      "parentKey": "WM-19",
+      "status": "To Do"
+    },
+    {
+      "key": "WM-71",
+      "parentKey": "WM-19",
+      "status": "To Do"
+    }
+  ],
+  "verification": {
+    "exactStoryMembership": 3,
+    "childHierarchy": 12,
+    "otherSprintAssignments": 0,
+    "boardReadBack": "passed",
+    "nativeStorySprintRead": "passed",
+    "state": "future/unstarted",
+    "dates": "unset",
+    "storyStatus": "To Do",
+    "assignees": "unassigned",
+    "estimates": "unchanged/unset",
+    "implementation": "not started"
+  }
+}

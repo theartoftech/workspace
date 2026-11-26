@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-25",
+  "story": "WM-14 / CO-02.01",
+  "subtasks": [
+    "WM-56",
+    "WM-57",
+    "WM-58",
+    "WM-59"
+  ],
+  "baseline_commit": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+  "scope": "Read-only plans from supplied synthetic observations and fake adapters; no native admission, provisioning or human acceptance",
+  "tdd": [
+    "Missing module red before implementation",
+    "Boolean cardinality and duplicate-volume alias red, then fixed",
+    "Symlinked observation input red, then fixed"
+  ],
+  "focused_tests": {
+    "count": 16,
+    "exit": 0
+  },
+  "strict_pyright": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "representative_execution": {
+    "generated_fresh_synthetic_cli": {
+      "exit": 0,
+      "stderr_empty": true,
+      "plan_sha256": "767301b1056c8911f9834b93560c7aa8508383d90c72aa165220f32946541889",
+      "budget_matches_input": true
+    },
+    "stale_cli": {
+      "exit": 1,
+      "stdout_empty": true
+    },
+    "unsupported_credential_canary": {
+      "exit": 1,
+      "stdout_empty": true,
+      "diagnostics_clean": true
+    },
+    "planning_setup_calls": 0,
+    "simulated_partial_setup": {
+      "success": false,
+      "calls": 3,
+      "journal_entries": 3,
+      "recovery_review_entries": 3,
+      "cleanup_calls": 0
+    }
+  },
+  "budgets": {
+    "image_max_gib": 200,
+    "support_aggregate_max_gib": 20,
+    "application_request_gib": 1,
+    "vm_ram_max_mib": 6144,
+    "vm_cpu_max": 4,
+    "application_surge_peak_mib": 512,
+    "application_surge_peak_cpu_millis": 750,
+    "example_image_peak_gib": 73,
+    "example_support_peak_gib": 20
+  },
+  "source_sha256": {
+    "src/lab_observability/validation_planner.py": "9434f817a9ed8e76a4eba46e45d3238ebd9979c5bbf92070c1dc13c2029bd269",
+    "scripts/plan-validation-environment.py": "9f43d01ac8fa4b07094e8922ff79d636b87a0a1ee3c9536554db58752a368634",
+    "tests/test_validation_planner.py": "c402ccb1201dde6cc617dd74e199274a9f7974d9b3409f7fcc1961a8c853764e",
+    "tests/fixtures/validation-environment-example.json": "645f3fb02df167a40cec7b3f33c2575c632818bd05ef8b00d06881c2fd67bc0a",
+    "documentation/validation-provisioning-plan.md": "89c876e7b13c9367b24f7da02d36251c6dbf12fd13aa8e8dcaa5767ce249af47"
+  },
+  "limitations": [
+    "All volume/filesystem/VM/Keychain/tool/resource observations are supplied test metadata; no native collector or mutation adapter exists",
+    "Fresh native admission, exact-environment approval, actual encryption, image-backed caches/disks, measured capacity, quotas, Retain behavior and real recovery remain CO-02.05/later prerequisites",
+    "Setup confirmation begins simulate- and authorizes no real action; recovery is an inspection inventory with no cleanup implementation",
+    "No real disk image, VM, cluster, Keychain item, credential, listener, tunnel, backup, restore, deployment or Cloudflare change was created by this tooling"
+  ]
+}

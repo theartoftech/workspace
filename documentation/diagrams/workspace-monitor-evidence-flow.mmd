@@ -1,0 +1,12 @@
+flowchart TD
+  catalog["Versioned service catalog"] --> inventory["Inventory aggregator"]
+  gatus["Two Gatus APIs"] --> inventory
+  k3s["Read-only Kubernetes API"] --> inventory
+  k3s --> context["Topology and bounded redacted log readers"]
+  prom["Prometheus"] --> performance["Fixed-query performance reader"]
+  inventory --> api["Authenticated typed operations API"]
+  context --> api
+  performance --> api
+  missing["Unavailable, stale or malformed evidence"] --> api
+  api --> provider["Validating browser provider"]
+  provider --> ui["Portal exposes available, partial or unavailable evidence"]

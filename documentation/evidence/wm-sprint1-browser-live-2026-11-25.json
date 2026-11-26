@@ -1,0 +1,129 @@
+{
+  "recorded_at_utc": "2026-11-25T21:36:55.836044+00:00",
+  "phase": "Signed-in post-deployment browser verification; current Administrator session only",
+  "site": "https://monitor.jefferyhaynes.net/",
+  "interaction_scope": "Read-only navigation and monitoring refresh; no incident transitions, role/settings changes, diagnostic export or infrastructure operations",
+  "observations": {
+    "authenticated_role": "Administrator",
+    "overview_initial": {
+      "assembled_local_time": "2026-11-25 16:26:52 America/New_York",
+      "sources_available": "4/4",
+      "healthy_services": "5/6",
+      "public_internal_disagreement": "ERPNet public path failing while internal healthy"
+    },
+    "deployments": {
+      "mapped_workloads": 13,
+      "healthy_mapped_workloads": 13
+    },
+    "infrastructure": {
+      "namespaces": 4,
+      "nodes": 1,
+      "ready_nodes": 1,
+      "workloads": 32,
+      "healthy_workloads": 32,
+      "resources": 67,
+      "dependency_relationships": 14
+    },
+    "performance": {
+      "source": "Prometheus",
+      "available": true,
+      "window": "1h",
+      "explicit_no_series_metrics": [
+        "server error rate",
+        "JVM/process CPU",
+        "JVM heap utilization",
+        "Hikari saturation",
+        "pod restarts"
+      ],
+      "no_missing_metric_fallback_claim": true
+    },
+    "incidents": {
+      "existing_incidents_visible": 7,
+      "predeployment_history_visible": true,
+      "mutations_exercised": false,
+      "all_historical_rows_preserved": "Not established without pre-deploy comparison",
+      "recovered_active_incidents": "Expected unresolved operator workflow; retained historical evidence is not current source health"
+    },
+    "logs_safe_projection_only": {
+      "pod_logs": "available",
+      "events": "available",
+      "redaction_notice_visible": true,
+      "mapped_pods": 2,
+      "pod_cap": 8,
+      "stream_cap": 16,
+      "log_line_count": 400,
+      "event_count": 1,
+      "bounded_window": "1h",
+      "raw_messages_exported_or_retained": false
+    },
+    "journeys": {
+      "runner": "disabled",
+      "independently_disabled_definitions": 4,
+      "recorded_runs": 0
+    },
+    "settings": {
+      "fixture_preview_disclosure_visible": true,
+      "operational_configuration_verified": false
+    },
+    "overview_after_refresh": {
+      "assembled_local_time": "2026-11-25 16:31:04 America/New_York",
+      "sources_available": "3/4",
+      "healthy_services": "0/6",
+      "degraded_services": 6,
+      "unavailable_source": "gatus-internal",
+      "diagnostic": "Gatus returned malformed endpoint 1 result 47",
+      "other_sources": [
+        "catalog available",
+        "public-path Gatus available",
+        "Kubernetes available"
+      ]
+    }
+  },
+  "confirmed_existing_gatus_adapter_defect": {
+    "local_and_deployed_source_sha256": "699eaee0b664a6faf6ed8142bb9add2b4e26dd91f88797f486579a4dc8ba6f72",
+    "source": "server/src/gatus.ts:33 and :72",
+    "pinned_gatus_commit": "1c532971cbac4bc243c6a82fd641ab58b1199993",
+    "upstream_result_contract": "https://github.com/TwiN/gatus/blob/1c532971cbac4bc243c6a82fd641ab58b1199993/config/endpoint/result.go#L8-L39",
+    "upstream_http_failure_path": "https://github.com/TwiN/gatus/blob/1c532971cbac4bc243c6a82fd641ab58b1199993/config/endpoint/endpoint.go#L547-L560",
+    "contract": "Zero HTTPStatus is omitted by json status,omitempty; a no-response HTTP request failure returns before assigning status. Duration/success/timestamp remain required.",
+    "live_safe_shape_observation": {
+      "observed_at_utc": "2026-11-25T21:32:36.337497+00:00",
+      "endpoint_count": 7,
+      "affected_endpoint_index": 1,
+      "history_results": 50,
+      "old_failed_records_missing_only_status": 2,
+      "record_indexes_at_observation": [
+        44,
+        45
+      ],
+      "duration_type": "integer",
+      "success": false,
+      "timestamp_type": "string",
+      "latest_records": false,
+      "raw_payload_copied_or_retained": false
+    },
+    "synthetic_reproduction_against_existing_build": [
+      {
+        "scenario": "old failed result with explicit zero status plus newer healthy result",
+        "collector": "available",
+        "newest_probe": "healthy"
+      },
+      {
+        "scenario": "same old failed result with omitted zero status plus newer healthy result",
+        "collector": "rejected as malformed"
+      }
+    ],
+    "impact": "Adapter parses every historical result before catalog filtering/newest selection; one valid omitted-status history entry makes the entire internal collector unavailable.",
+    "underlying_transport_failure_cause": "Not established; no timeout, DNS, TLS, OOM or cAdvisor cause inferred.",
+    "source_or_runtime_fix_applied": false,
+    "targeted_future_fix_contract": "Represent omitted HTTP status explicitly for legitimate failed no-response records; preserve failure state and required duration/valid timestamps, keep genuinely malformed or contradictory success evidence rejected, and add old-history/newest-failure regression cases."
+  },
+  "acceptance_result": "Signed-in current Administrator read path verified; full live evidence acceptance blocked by Gatus adapter compatibility defect",
+  "remaining_limits": [
+    "Viewer/Operator role-denial matrix and mutation authorization not exercised",
+    "Settings preview is not real configuration acceptance; journeys remain disabled",
+    "Missing performance series remain explicit and were not replaced with invented values",
+    "Normal authenticated reads may produce security-audit events; no database byte-preservation claim",
+    "No source implementation, credential, service, cluster, Cloudflare or Jira changes made during this browser check"
+  ]
+}

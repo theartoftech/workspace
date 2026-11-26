@@ -1,0 +1,90 @@
+{
+  "observed_on": "2026-11-22",
+  "scope": "Read-only source and host inspection; no runtime mutation or load test",
+  "source": {
+    "branch": "main",
+    "committed_revision": "189a921",
+    "deployment_candidate_tag": "candidate-21fb2ed1dc9291686d7ccd4cde3602abc598609e625f2569613bc2681681674b",
+    "provenance_limit": "Image tags and Docker health observed; full application acceptance not rerun"
+  },
+  "cpqserver": {
+    "logical_cpus": 4,
+    "memory_bytes": {
+      "total": 32965242880,
+      "available": 24466329600,
+      "swap_total": 8589930496,
+      "swap_free": 6382411776
+    },
+    "load_averages": [
+      0.77490234375,
+      2.45166015625,
+      3.30810546875
+    ],
+    "root_filesystem": {
+      "total_bytes": 1004298338304,
+      "available_bytes": 207853322240,
+      "monitor_root_same_filesystem": true
+    },
+    "prometheus_24h_queries": {
+      "minimum_reported_available_memory_bytes": 23672553472,
+      "maximum_reported_load15": 4.51,
+      "average_cpu_busy_fraction": 0.4368948130137764,
+      "coverage": "Range queries succeeded; sample completeness and peak workload coverage were not certified"
+    },
+    "monitor_container_memory_mib": {
+      "inventory_api": 42.64,
+      "portal": 2.844,
+      "grafana": 133.7,
+      "cadvisor": 238.8,
+      "prometheus": 275.5,
+      "node_exporter": 14.12,
+      "blackbox_exporter": 12.69,
+      "gatus_public_path": 18.09,
+      "gatus_internal": 21.78
+    },
+    "cadvisor": {
+      "memory_limit_bytes": 268435456,
+      "memory_percent": 93.29,
+      "restart_count_first": 13808,
+      "restart_count_followup": 13809,
+      "created_at": "2026-09-21T10:21:44.130647998Z",
+      "followup_started_at": "2026-11-22T14:46:19.581362305Z",
+      "current_state_oom_killed": false,
+      "retained_die_events_observed": 1,
+      "retained_exit_codes": [
+        "137"
+      ],
+      "cause": "Unconfirmed; current OOM flag is not proof about previous exits",
+      "events_limit": "Docker event history retention can omit earlier events"
+    },
+    "co_tenants_observed": [
+      "ERPNext Docker containers",
+      "Open WebUI"
+    ],
+    "kubernetes_allocatable_capacity": "Unverified; sudo noninteractive access unavailable"
+  },
+  "mac": {
+    "physical_memory_bytes": 17179869184,
+    "logical_cpus": 8,
+    "swap_used_mib": 19207.06,
+    "swap_total_mib": 20480,
+    "t7_available_kib": 936543872,
+    "vm_admission": "Do not start the planned 6 GiB VM under the observed memory pressure; a fresh pressure check is required"
+  },
+  "llmserver": {
+    "status": "Unverified: existing noninteractive SSH attempt denied; password authentication required",
+    "counts_toward_verified_fleet_capacity": false
+  },
+  "jira": {
+    "project_creation_wizard": "Existing user session reached Scrum name/key/type setup; team-managed and company-managed choices visible",
+    "billing_tier": "Unverified: billing administration redirected to login",
+    "project_or_issues_created": false,
+    "licensing_reference": "https://www.atlassian.com/software/jira/jira/pricing"
+  },
+  "limitations": [
+    "No secrets, role-mapping contents, database files, application logs or credentials read",
+    "No Kubernetes resource, cloud account, backup, snapshot, restore target, project, issue or notification created",
+    "No load benchmark, current Kubernetes reservation inventory, llmserver capacity or physical HA certification",
+    "Current architecture baseline requires user review before implementation/publication"
+  ]
+}

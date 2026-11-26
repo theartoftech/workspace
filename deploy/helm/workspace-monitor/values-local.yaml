@@ -1,0 +1,21 @@
+# Synthetic offline fixture only: these digest-shaped identities identify no published image.
+# Future provisioning replaces them with verified application artifact digests.
+api:
+  image: render.invalid/workspace-monitor/api@sha256:1111111111111111111111111111111111111111111111111111111111111111
+portal:
+  image: render.invalid/workspace-monitor/portal@sha256:2222222222222222222222222222222222222222222222222222222222222222
+persistence:
+  storageClassName: wm-local-retain
+authentication:
+  existingSecret: wm-synthetic-identity
+kubernetes:
+  existingSecret: wm-synthetic-kubernetes
+providers:
+  kubernetes:
+    apiUrl: https://kubernetes.default.svc:443
+  gatusInternal:
+    baseUrl: http://gatus-internal.workspace-monitor-observability.svc:8080
+  gatusPublicPath:
+    baseUrl: http://gatus-public-path.workspace-monitor-observability.svc:8080
+  prometheus:
+    baseUrl: http://prometheus.workspace-monitor-observability.svc:9090

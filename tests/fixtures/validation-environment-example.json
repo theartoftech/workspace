@@ -1,0 +1,65 @@
+{
+  "request": {
+    "run_id": "run-example",
+    "volume_uuid": "00000000-0000-4000-8000-000000000001",
+    "volume_device": "disk9s1",
+    "image_path": "/Volumes/T7/workspace-monitor-validation-run-example.sparsebundle",
+    "mount_path": "/Volumes/workspace-monitor-validation-run-example",
+    "lima_home": "/Volumes/workspace-monitor-validation-run-example/lima",
+    "backing_path": "/Volumes/workspace-monitor-validation-run-example/storage",
+    "cache_path": "/Volumes/workspace-monitor-validation-run-example/cache",
+    "vm_name": "workspace-monitor-validation-run-example",
+    "keychain_service": "workspace-monitor-validation-run-example",
+    "keychain_account": "run-example"
+  },
+  "budget": {
+    "image_gib": 200,
+    "application_gib": 1,
+    "support_source_gib": 4,
+    "support_restore_gib": 4,
+    "support_wal_gib": 4,
+    "support_staging_gib": 4,
+    "support_other_gib": 4,
+    "images_gib": 40,
+    "runtime_gib": 10,
+    "image_overhead_gib": 2,
+    "external_overhead_gib": 2,
+    "ram_mib": 6144,
+    "cpus": 4,
+    "profile_memory_mib": 2048,
+    "runtime_memory_mib": 2048,
+    "profile_cpu_millis": 1250,
+    "runtime_cpu_millis": 500,
+    "host_reserve_mib": 1024
+  },
+  "observed_at": "2026-11-25T18:00:00+00:00",
+  "host": {
+    "available_memory_mib": 8192,
+    "available_cpus": 4,
+    "memory_pressure": "normal",
+    "swap_delta_mib": 0,
+    "active_profiles": []
+  },
+  "tools": {
+    "diskutil": "synthetic-test-only",
+    "hdiutil": "synthetic-test-only",
+    "security": "synthetic-test-only",
+    "limactl": "synthetic-test-only",
+    "kind": "synthetic-test-only",
+    "docker": "synthetic-test-only",
+    "helm": "synthetic-test-only"
+  },
+  "volumes": [{"mount": "/Volumes/T7", "uuid": "00000000-0000-4000-8000-000000000001", "device": "disk9s1", "filesystem": "exFAT", "external": true, "writable": true, "free_gib": 300}],
+  "paths": [
+    {"path": "/", "canonical": "/", "exists": true, "kind": "directory"},
+    {"path": "/Volumes", "canonical": "/Volumes", "exists": true, "kind": "directory"},
+    {"path": "/Volumes/T7", "canonical": "/Volumes/T7", "exists": true, "kind": "directory"},
+    {"path": "/Volumes/T7/workspace-monitor-validation-run-example.sparsebundle", "canonical": "/Volumes/T7/workspace-monitor-validation-run-example.sparsebundle", "exists": false, "kind": "absent"},
+    {"path": "/Volumes/workspace-monitor-validation-run-example", "canonical": "/Volumes/workspace-monitor-validation-run-example", "exists": false, "kind": "absent"},
+    {"path": "/Volumes/workspace-monitor-validation-run-example/lima", "canonical": "/Volumes/workspace-monitor-validation-run-example/lima", "exists": false, "kind": "absent"},
+    {"path": "/Volumes/workspace-monitor-validation-run-example/storage", "canonical": "/Volumes/workspace-monitor-validation-run-example/storage", "exists": false, "kind": "absent"},
+    {"path": "/Volumes/workspace-monitor-validation-run-example/cache", "canonical": "/Volumes/workspace-monitor-validation-run-example/cache", "exists": false, "kind": "absent"}
+  ],
+  "vm_matches": 0,
+  "keychain_matches": 0
+}

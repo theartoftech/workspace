@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-11-25T21:16:28.615798+00:00",
+  "phase": "Post-user-deployment live Compose observation; separate from offline sprint delivery",
+  "target": "cpqserver / lab-observability",
+  "checks": {
+    "status": {
+      "exit": 0,
+      "running_services": 9
+    },
+    "verify": {
+      "exit": 0,
+      "anonymous_access": "Protected routes rejected with expected401; obsolete login404",
+      "supporting_readiness": "Pinned response contracts passed"
+    },
+    "preflight": {
+      "exit": 0,
+      "portal_loopback_binding": "127.0.0.1:3100 ->8080/tcp",
+      "container_port_ownership_verified": true
+    }
+  },
+  "revision": "candidate-0a91d88d2c08f7bc540594252b3142f4c64f103265042575388c3a91a4c3c7d6",
+  "application_images": {
+    "portal": {
+      "image_id": "sha256:c5008a1a18491ba344c7ef134dd232bb1e6562fc4b5272a745939e990955fadb",
+      "image_oci_revision_matches": true,
+      "container_revision_matches": true,
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at_utc": "2026-11-25T20:27:34.426508481Z"
+    },
+    "inventory-api": {
+      "image_id": "sha256:c5d1bee0b158b8f02d4d9111ac6a39814209e088f9db70a3723b05e721a58c2c",
+      "image_oci_revision_matches": true,
+      "container_revision_matches": true,
+      "running": true,
+      "health": "healthy",
+      "restart_count": 0,
+      "started_at_utc": "2026-11-25T20:27:34.288869775Z"
+    }
+  },
+  "selected_source_sha256_remote_equals_local": {
+    "deployment/scripts/deploy-lab-docker.sh": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
+    "deployment/scripts/check-lab-evidence.py": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71"
+  },
+  "persistence_metadata_only": {
+    "expected_application_bind_mount": true,
+    "mount_destination": "/var/lib/workspace-monitor",
+    "writable": true,
+    "files": [
+      {
+        "name": "incidents.sqlite",
+        "regular": true,
+        "bytes": 651264,
+        "uid": 10001
+      },
+      {
+        "name": "auth.sqlite",
+        "regular": true,
+        "bytes": 49152,
+        "uid": 10001
+      }
+    ],
+    "contents_read": false,
+    "historical_rows_preservation_verified": false
+  },
+  "existing_cadvisor_reliability_concern": {
+    "first_observation_at_utc": "2026-11-25T21:14:08.483366+00:00",
+    "second_observation_at_utc": "2026-11-25T21:15:17.800144+00:00",
+    "restart_count_both_observations": 14748,
+    "started_at_utc": "2026-11-25T21:09:44.446595517Z",
+    "health_both_observations": "healthy",
+    "memory_usage_mib": 249.3,
+    "memory_limit_mib": 256,
+    "memory_percent_snapshot": 97.4,
+    "cpu_percent_snapshot": 41.1,
+    "current_oom_killed": false,
+    "restart_cause": "Not established",
+    "sustained_stability_verified": false
+  },
+  "verification_boundaries": [
+    "No deployment, restart, configuration, credential, Cloudflare or Jira mutation was performed by the post-deploy checks",
+    "Anonymous HTTP checks produce normal authentication audit events and may apply audit retention; no database byte-preservation claim is made",
+    "Successful verify does not certify signed-in browser roles, provider/Kubernetes evidence or monitored application health",
+    "Selected file hashes match; the original candidate archive was not retained or independently reconstructed",
+    "No pre-deploy database contents were read; file/mount metadata proves presence/placement only",
+    "Helm and T7/Lima remain source/offline-tested; no native environment was provisioned"
+  ],
+  "next_acceptance": "Signed-in browser/role and source-evidence review; separate investigation of cAdvisor restart history and memory pressure"
+}

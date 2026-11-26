@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "wm.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  strategy:
+    type: {{ .Values.api.strategy }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        {{- include "wm.labels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      serviceAccountName: {{ .Release.Name }}-api
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: materialize-protected-files
+          image: {{ .Values.api.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: [node]
+          args:
+            - -e
+            - >-
+              const fs = require('node:fs');
+              for (const name of ['cloudflare_access_roles', 'kubernetes_inventory_token', 'server-ca.crt']) {
+                const value = fs.readFileSync('/input/' + name);
+                if (value.length === 0) throw new Error('Required protected file is empty');
+                fs.writeFileSync('/output/' + name, value, {mode: 0o400, flag: 'wx'});
+                fs.chmodSync('/output/' + name, 0o400);
+              }
+          securityContext:
+            {{- include "wm.container-security" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          volumeMounts:
+            - {name: secret-input, mountPath: /input, readOnly: true}
+            - {name: runtime-secrets, mountPath: /output}
+      containers:
+        - name: api
+          image: {{ .Values.api.image | quote }}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            {{- include "wm.container-security" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          ports:
+            - {name: http, containerPort: 3001}
+          env:
+            - {name: INVENTORY_PORT, value: "3001"}
+            - {name: CATALOG_PATH, value: /app/catalog/services.json}
+            - {name: UPSTREAM_TIMEOUT_MS, value: "3000"}
+            - {name: SOURCE_STALE_AFTER_SECONDS, value: "180"}
+            - {name: KUBERNETES_API_URL, value: {{ .Values.providers.kubernetes.apiUrl | quote }}}
+            - {name: KUBERNETES_TOKEN_FILE, value: /run/secrets/kubernetes_inventory_token}
+            - {name: KUBERNETES_TOOL_URL, value: "#kubernetes-api-no-browser-link"}
+            - {name: NODE_EXTRA_CA_CERTS, value: /run/secrets/server-ca.crt}
+            - {name: GATUS_INTERNAL_API_URL, value: {{ printf "%s/api/v1/endpoints/statuses" .Values.providers.gatusInternal.baseUrl | quote }}}
+            - {name: GATUS_INTERNAL_TOOL_URL, value: /tools/gatus-internal/api/v1/endpoints/statuses}
+            - {name: GATUS_PUBLIC_PATH_API_URL, value: {{ printf "%s/api/v1/endpoints/statuses" .Values.providers.gatusPublicPath.baseUrl | quote }}}
+            - {name: GATUS_PUBLIC_PATH_TOOL_URL, value: /tools/gatus-public-path/api/v1/endpoints/statuses}
+            - {name: PROMETHEUS_API_URL, value: {{ .Values.providers.prometheus.baseUrl | quote }}}
+            - {name: PROMETHEUS_CONCURRENCY, value: "4"}
+            - {name: INCIDENT_DATABASE_PATH, value: /var/lib/workspace-monitor/incidents.sqlite}
+            - {name: INCIDENT_EVALUATION_INTERVAL_SECONDS, value: "30"}
+            - {name: AUTH_AUDIT_DATABASE_PATH, value: /var/lib/workspace-monitor/auth.sqlite}
+            - {name: AUTH_AUDIT_RETENTION_DAYS, value: "180"}
+            - {name: AUTH_AUDIT_MAX_RECORDS, value: "100000"}
+            - {name: CLOUDFLARE_ACCESS_ROLE_MAPPING_FILE, value: /run/secrets/cloudflare_access_roles}
+            - name: AUTH_PUBLIC_ORIGIN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.authentication.existingSecret }}
+                  key: {{ .Values.authentication.publicOriginKey }}
+                  optional: false
+            - name: CLOUDFLARE_ACCESS_TEAM_DOMAIN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.authentication.existingSecret }}
+                  key: {{ .Values.authentication.teamDomainKey }}
+                  optional: false
+            - name: CLOUDFLARE_ACCESS_AUDIENCE
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.authentication.existingSecret }}
+                  key: {{ .Values.authentication.audienceKey }}
+                  optional: false
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            failureThreshold: 12
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/workspace-monitor}
+            - {name: runtime-secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-data
+        - name: secret-input
+          projected:
+            defaultMode: 288
+            sources:
+              - secret:
+                  name: {{ .Values.authentication.existingSecret }}
+                  optional: false
+                  items:
+                    - {key: {{ .Values.authentication.roleMappingKey }}, path: cloudflare_access_roles}
+              - secret:
+                  name: {{ .Values.kubernetes.existingSecret }}
+                  optional: false
+                  items:
+                    - {key: {{ .Values.kubernetes.tokenKey }}, path: kubernetes_inventory_token}
+                    - {key: {{ .Values.kubernetes.caKey }}, path: server-ca.crt}
+        - name: runtime-secrets
+          emptyDir: {medium: Memory, sizeLimit: 1Mi}
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}

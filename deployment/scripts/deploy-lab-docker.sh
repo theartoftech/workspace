@@ -183,7 +183,6 @@ validate_direct_local_portal_source() {
 
 sync_and_run_remote() {
     require_command ssh
-    require_command tar
     [[ -n "$SSH_USER" ]] || fail "--ssh-user is required when the current user cannot be detected."
     [[ "$ENV_FILE_SET" == false ]] || fail "--env-file with --host is refused. Provision the remote runtime .env separately."
     [[ "$RUNTIME_DIR_SET" == false ]] || fail "--runtime-dir with --host is ambiguous; use --remote-dir to select the remote root."
@@ -199,7 +198,10 @@ sync_and_run_remote() {
     local release_quoted
     release_quoted="$(printf '%q' "$release_dir")"
 
-    if [[ "$COMMAND" == "plan" || "$COMMAND" == "preflight" || "$COMMAND" == "deploy" ]]; then
+    # Read-only remote actions inspect the existing release. Only deploy may
+    # synchronize current worktree sources or replace a remote release.
+    if [[ "$COMMAND" == "deploy" ]]; then
+        require_command tar
         local archive
         archive="$(mktemp "${TMPDIR:-/tmp}/workspace-monitor-lab-docker.XXXXXX")"
         trap "rm -f -- $(printf '%q' "$archive")" EXIT
@@ -208,10 +210,16 @@ sync_and_run_remote() {
             --exclude='._*' \
             --exclude='.git' \
             --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='*.sqlite' \
+            --exclude='*.sqlite-*' \
+            --exclude='*.db' \
+            --exclude='*.db-*' \
             --exclude='node_modules' \
             --exclude='dist' \
             --exclude='coverage' \
             --exclude='runtime' \
+            --exclude='runtime-secrets' \
             --exclude='*/secrets' \
             --exclude='*/secrets/*' \
             --exclude='deploy/compose/lab-observability/data' \
@@ -233,6 +241,7 @@ sync_and_run_remote() {
             deploy/inventory-api \
             deploy/kubernetes \
             deployment/scripts/deploy-lab-docker.sh \
+            deployment/scripts/check-lab-evidence.py \
             deployment/scripts/rotate-kubernetes-inventory-token.sh \
             deployment/scripts/install-kubernetes-token-rotation.sh \
             deployment/systemd \
@@ -240,6 +249,9 @@ sync_and_run_remote() {
             deployment/PORTAL_ROLLBACK.md \
             deploy/compose/lab-observability \
             probes/internal/config.yaml
+        # The one reviewed, credential-free plan example is explicitly included;
+        # arbitrary .env variants from eligible source directories are excluded.
+        COPYFILE_DISABLE=1 tar -rf "$archive" deploy/compose/lab-observability/.env.example
         local archive_digest
         archive_digest="$(sha256_file "$archive")"
         portal_revision="candidate-${archive_digest}"
@@ -264,7 +276,7 @@ sync_and_run_remote() {
     if [[ -n "$portal_revision" ]]; then
         revision_environment="PORTAL_BUILD_REVISION=$(printf '%q' "$portal_revision") "
     fi
-    remote_command="cd ${release_quoted} && chmod +x deployment/scripts/deploy-lab-docker.sh && ${revision_environment}MONITORING_REMOTE_EXEC=1 deployment/scripts/deploy-lab-docker.sh $(shell_join "${remote_arguments[@]}")"
+    remote_command="cd ${release_quoted} && ${revision_environment}MONITORING_REMOTE_EXEC=1 bash deployment/scripts/deploy-lab-docker.sh $(shell_join "${remote_arguments[@]}")"
     echo "Running '$COMMAND' on $remote_target..."
     ssh -tt "$remote_target" "bash -lc $(printf '%q' "$remote_command")"
 }
@@ -448,12 +460,37 @@ validate_portal_capacity() {
 
 validate_portal_port() {
     require_command ss
-    if ss -H -ltn 'sport = :3100' | grep -q .; then
+    require_evidence_validator
+    local listeners
+    listeners="$(ss -H -ltn 'sport = :3100')" || fail "Unable to inspect loopback port 3100."
+    if [[ -n "$listeners" ]]; then
+        validate_evidence listener "$listeners" || fail "Unsafe or malformed listener evidence for loopback port 3100."
         local existing_portal
-        existing_portal="$(compose ps -q portal 2>/dev/null || true)"
+        existing_portal="$(compose ps -q portal)" || fail "Unable to inspect the existing Compose portal service."
         [[ -n "$existing_portal" ]] || fail "Loopback port 3100 is already occupied by a process outside this Compose portal service."
+        [[ "$existing_portal" =~ ^[A-Za-z0-9_.-]+$ ]] || fail "Malformed container identity for the existing portal service."
+        local running
+        running="$(docker inspect --format '{{.State.Running}}' "$existing_portal")" || fail "Unable to inspect the existing portal state."
+        [[ "$running" == "true" ]] || fail "Existing portal container is not running."
+        local ports
+        ports="$(docker inspect --format '{{json .NetworkSettings.Ports}}' "$existing_portal")" || fail "Unable to inspect existing portal port bindings."
+        validate_evidence portal-binding "$ports" || fail "Port 3100 does not match the running Compose portal binding."
         echo "Loopback port 3100 is held by the existing portal service and can be updated safely."
     fi
+}
+
+require_evidence_validator() {
+    local checker="$ROOT_DIR/deployment/scripts/check-lab-evidence.py"
+    require_command python3
+    [[ -f "$checker" ]] || fail "Lab evidence validator source is missing: $checker"
+}
+
+validate_evidence() {
+    local contract="$1"
+    local evidence="$2"
+    local checker="$ROOT_DIR/deployment/scripts/check-lab-evidence.py"
+    require_evidence_validator
+    printf '%s' "$evidence" | python3 "$checker" "$contract"
 }
 
 prepare_runtime_data() {
@@ -499,9 +536,21 @@ verify_http() {
     local name="$1"
     local url="$2"
     local retry_delay="${MONITORING_VERIFY_RETRY_SECONDS:-2}"
+    local response
     local attempt
     for attempt in {1..30}; do
-        if curl --fail --silent --show-error --max-time 5 "$url" >/dev/null; then
+        if response="$(curl --fail --silent --show-error --max-time 5 "$url")"; then
+            # The portal's fixed readiness contract rejects arbitrary HTTP 200
+            # pages; supporting services retain their own endpoint contracts.
+            if [[ "$name" == "Portal health" && "$response" != "healthy" ]]; then
+                fail "Portal health returned malformed readiness evidence."
+            fi
+            case "$name" in
+                Prometheus) validate_evidence prometheus "$response" || fail "Prometheus returned invalid readiness evidence." ;;
+                Grafana) validate_evidence grafana "$response" || fail "Grafana returned invalid health evidence." ;;
+                Blackbox) validate_evidence blackbox "$response" || fail "Blackbox returned invalid readiness evidence." ;;
+                "Gatus internal"|"Gatus public-path") validate_evidence gatus "$response" || fail "$name returned invalid scrape evidence." ;;
+            esac
             return
         fi
         if [[ "$attempt" -lt 30 ]]; then
@@ -560,13 +609,15 @@ verify_portal_container_health() {
     local status
     local attempt
     for attempt in {1..30}; do
-        status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}missing{{end}}' "$container_id")"
+        status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}missing{{end}}' "$container_id")" || \
+            fail "Unable to inspect portal container health."
         if [[ "$status" == "healthy" ]]; then
             return
         fi
         if [[ "$status" == "unhealthy" ]]; then
             fail "Portal container health check reported unhealthy."
         fi
+        [[ "$status" == "starting" ]] || fail "Portal container health evidence is missing or malformed."
         if [[ "$attempt" -lt 30 ]]; then
             sleep "$retry_delay"
         fi
@@ -574,18 +625,25 @@ verify_portal_container_health() {
     fail "Portal container did not become healthy after 30 attempts; last status: $status"
 }
 
-verify_stack() {
-    require_command curl
+verify_containers() {
     local services=(portal inventory-api prometheus grafana blackbox-exporter node-exporter cadvisor gatus-internal gatus-public-path)
     local service
     local container_id
     local running
     for service in "${services[@]}"; do
-        container_id="$(compose ps -q "$service")"
+        container_id="$(compose ps -q "$service")" || fail "Unable to inspect container for service: $service"
         [[ -n "$container_id" ]] || fail "Container is missing for service: $service"
-        running="$(docker inspect --format '{{.State.Running}}' "$container_id")"
+        [[ "$container_id" =~ ^[A-Za-z0-9_.-]+$ ]] || fail "Malformed container identity for service: $service"
+        running="$(docker inspect --format '{{.State.Running}}' "$container_id")" || fail "Unable to inspect running state for service: $service"
         [[ "$running" == "true" ]] || fail "Container is not running for service: $service"
     done
+}
+
+verify_stack() {
+    require_command curl
+    require_evidence_validator
+    verify_containers
+    local container_id
     verify_http "Portal health" http://127.0.0.1:3100/healthz
     container_id="$(compose ps -q portal)"
     verify_portal_container_health "$container_id"
@@ -637,6 +695,7 @@ case "$COMMAND" in
     status)
         validate_compose
         compose ps
+        verify_containers
         ;;
     verify)
         validate_runtime_environment

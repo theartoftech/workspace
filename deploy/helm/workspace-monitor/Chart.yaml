@@ -1,0 +1,7 @@
+apiVersion: v2
+name: workspace-monitor
+description: Application-only Workspace Monitor packaging for offline local validation
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.25.0-0"

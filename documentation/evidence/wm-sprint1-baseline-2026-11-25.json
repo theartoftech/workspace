@@ -1,0 +1,104 @@
+{
+  "evidence_time_utc": "2026-11-25T17:26:26.321272+00:00",
+  "head": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+  "workspace": "/Users/jeffhaynes/Documents/ChatGPT/Workspace Monitor",
+  "application_baseline_mirror": "/private/tmp/wm-sprint1-verification",
+  "checks": {
+    "npm test": {
+      "exit_code": 0,
+      "test_files": 22,
+      "tests": 187,
+      "passed": 187,
+      "log": "mirror-npm-test-approved.log"
+    },
+    "npm run test:server:coverage": {
+      "exit_code": 0,
+      "test_files": 17,
+      "tests": 132,
+      "passed": 132,
+      "aggregate_percent": {
+        "statements": 98.75,
+        "branches": 90.9,
+        "functions": 96.84,
+        "lines": 98.75
+      },
+      "log": "mirror-coverage-approved.log"
+    },
+    "npm run lint": {
+      "exit_code": 0,
+      "log": "mirror-lint.log"
+    },
+    "npm run typecheck": {
+      "exit_code": 0,
+      "log": "mirror-typecheck.log"
+    },
+    "npm run build": {
+      "exit_code": 0,
+      "transformed_modules": 5175,
+      "log": "mirror-build.log"
+    },
+    "npm run build:server": {
+      "exit_code": 0,
+      "log": "mirror-build-server.log"
+    },
+    "python3 -m unittest discover -s tests": {
+      "exit_code": 0,
+      "tests": 73,
+      "passed": 73,
+      "duration_seconds": 11.043,
+      "log": "python-reconstructed-original-complete.log",
+      "source_tree": "/private/tmp/wm-sprint1-python-baseline",
+      "provenance": "Safe source fixture copy, new sprint tests omitted; changed deployment script/test/runbook restored from HEAD 189a921c22849af96b44cf4cc1f9df4f5a51fd49 targeted git show. Explicit PORTAL_BUILD_REVISION=189a921c2284 replaces absent Git metadata in isolated fixture. All required original portal build files copied.",
+      "limitations": "Reconstructed isolated original baseline, not an in-place workspace run; no Git repository was created in the temporary copy."
+    }
+  },
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v24.15.0",
+    "npm": "11.12.1",
+    "vitest": "3.2.7",
+    "vite": "7.3.6"
+  },
+  "provenance": {
+    "aggregate_source_sha256": "9980fe0f111cd34ee41eeeea28a0bca428208aaba68e7071230c95f794d86cb1",
+    "file_count": 70,
+    "mismatches": [],
+    "records_file": "application-source-hashes.json"
+  },
+  "initial_blockers": [
+    {
+      "cause": "macOS cloud-evicted dependency files marked compressed,dataless",
+      "resolution": "canceled stalled workspace JS commands with exit 130; copied source into isolated /private/tmp mirror; left workspace node_modules unchanged"
+    },
+    {
+      "cause": "sandbox npm registry DNS ENOTFOUND",
+      "resolution": "approved scoped npm ci --ignore-scripts with isolated /private/tmp cache; 358 packages installed; no scripts run"
+    },
+    {
+      "cause": "sandbox existing HTTP integration test listen EPERM 127.0.0.1",
+      "resolution": "approved rerun; test binds port 0 on loopback, closes server in finally; no persistent listener, lab service, VM, cluster, image, or tunnel provisioned"
+    },
+    {
+      "cause": "git archive HEAD bounded attempt timed out after 60 seconds on cloud-backed Git objects",
+      "resolution": "Targeted original deployment script/test/runbook retrieved from HEAD; complete isolated original Python suite passed 73/73. Initial incomplete fixture attempt failed eight checks due missing root build files/Git revision context; fixture completed and explicit known revision supplied; no source behavior changed."
+    }
+  ],
+  "scope": "Local source/tests only; no deployed verification or human acceptance; no credential, live lab service, or runtime provisioning evidence",
+  "python_original_snapshots": {
+    "deploy-lab-docker.original.sh": "f4d193daea4209e1d00f262c0fb5d7920ffc77542835df39190e1e0ff54f581c",
+    "test_lab_docker_stack.original.py": "4550f4c04265d18946c7db8cbced1c84d61c1b2fdf9adb47bfd8c9b9de9af17f",
+    "PORTAL_ROLLBACK.original.md": "403f5996d6521e49c3e18fb7f31e5d6e01081f4083550f3dc05f341b4e98a5fe"
+  },
+  "server_coverage_scope": {
+    "configuration": "vitest.server.config.ts",
+    "threshold_percent_each": 90,
+    "include": [
+      "server/src/**/*.ts"
+    ],
+    "preexisting_exclusions": [
+      "server/src/main.ts",
+      "server/src/source.ts"
+    ],
+    "configuration_changed": false
+  }
+}

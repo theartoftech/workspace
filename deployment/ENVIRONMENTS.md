@@ -43,7 +43,7 @@ Run the remote, non-mutating plan first:
   --host 192.168.86.246 --ssh-user jhaynes
 ```
 
-The plan synchronizes only credential-free sources. On the server, prepare runtime state separately:
+The remote plan inspects an existing release without synchronizing sources; use local `plan` for current-worktree validation. On the server, prepare runtime state only under separate authorization:
 
 ```sh
 ssh jhaynes@192.168.86.246
@@ -181,7 +181,7 @@ The host uses the direct Snap-packaged Compose executable rather than `/snap/bin
 
 Deploy the portfolio repository before this monitoring release. Its Kubernetes manifest adds a pinned Nginx exporter sidecar and a separate `public-website-metrics` ClusterIP Service. The Nginx status listener binds only to pod loopback; neither the status endpoint nor exporter is added to the public website LoadBalancer.
 
-Prometheus resolves that private Service through k3s CoreDNS. `KUBERNETES_CLUSTER_DNS` defaults to the standard k3s address `10.43.0.10`; set it explicitly in the runtime `.env` if the cluster uses another service CIDR. The monitoring `verify` command refuses acceptance unless the portfolio `request-total` series is present.
+Prometheus resolves that private Service through k3s CoreDNS. `KUBERNETES_CLUSTER_DNS` defaults to the standard k3s address `10.43.0.10`; set it explicitly in the runtime `.env` if the cluster uses another service CIDR. Deployment readiness checks source-tool endpoint availability; authenticated portfolio-series validation remains separate acceptance evidence.
 
 After the Kubernetes and identity prerequisites are provisioned, run the read-only preflight:
 
@@ -212,6 +212,12 @@ Read-only operations:
 ### Portal deployment and Cloudflare tunnel
 
 The deployment command creates an explicit credential-free source archive, tags the portal and inventory API with the same `candidate-<sha256>` content revision, verifies that digest on the server before replacing the release directory, and binds only the portal to `127.0.0.1:3100`. It leaves Grafana running on `127.0.0.1:3000` and never changes Cloudflare configuration. Preflight rejects insufficient build capacity and an unrelated listener on port `3100`.
+
+Local `plan` validates the current worktree. Remote plan, preflight, status, verify, and logs inspect the existing remote release without source synchronization, permission changes, or initialization. Only an authorized deploy packages eligible tracked modifications and untracked files; staging and a commit are not required. Runtime environment variants, SQLite/database files and their sidecars, secrets, and persistent data are excluded from that archive. The reviewed Compose `.env.example` is included explicitly for planning. Status fails if any required service has missing, malformed, unavailable, or non-running container evidence. These checks do not prove authenticated browser acceptance or business outcomes.
+
+Preflight and verify require Python 3 with the standard library and the packaged `deployment/scripts/check-lab-evidence.py` validator; the repository supports Python 3.11 or later. Missing tooling or validator source fails explicitly. No dependency is installed by deployment commands. An occupied port 3100 must have only `127.0.0.1:3100` listener rows and match the running Compose portal's exact Docker `8080/tcp` publication. This compares read-only metadata observations; it does not claim privileged socket-process attribution or eliminate changes between observation and deployment.
+
+The readiness response contracts follow the pinned supporting service sources: [Prometheus 3.13.1](https://github.com/prometheus/prometheus/blob/v3.13.1/web/web.go) returns `Prometheus Server is Ready.`, [Blackbox Exporter 0.28.0](https://github.com/prometheus/blackbox_exporter/blob/v0.28.0/main.go) returns `Healthy`, and [Grafana 13.1.0](https://github.com/grafana/grafana/blob/v13.1.0/pkg/api/http_server.go) reports a JSON `database` value of `ok` with no API-server failure field. [Gatus 5.34.0](https://github.com/TwiN/gatus/blob/v5.34.0/api/api.go) serves Prometheus text exposition; verify requires valid nonempty samples. Empty, malformed, ambiguous JSON, and contradictory evidence fails without echoing response contents. Gatus metrics availability does not prove that its monitored endpoints succeed. These checks provide container/readiness/scrape evidence, not provider-wide health or business correctness.
 
 Before Sprint 1.1 cutover, the user-managed tunnel continues to route `monitor.jefferyhaynes.net` to `http://localhost:3000` on the CPQ host. Grafana is configured with `https://monitor.jefferyhaynes.net` as its public root URL. Protect the hostname with Cloudflare Access before public use. Do not store tunnel tokens, credentials, account IDs, or Access policy secrets in this repository.
 

@@ -5,7 +5,7 @@ import { UpstreamError } from "./http";
 import type { SourceCollection, SourceCollector, SourceObservation } from "./source";
 
 interface GatusResult {
-  readonly status: number;
+  readonly status: number | null;
   readonly duration: number;
   readonly success: boolean;
   readonly timestamp: string;
@@ -30,12 +30,22 @@ function parseEndpoint(value: unknown, index: number): GatusEndpoint {
   }
   const results = raw.results.map((result, resultIndex): GatusResult => {
     const parsed = object(result, `endpoint ${index} result ${resultIndex}`);
-    if (typeof parsed.status !== "number" || typeof parsed.duration !== "number" || typeof parsed.success !== "boolean" || typeof parsed.timestamp !== "string") {
+    if (typeof parsed.duration !== "number" || !Number.isInteger(parsed.duration) || parsed.duration < 0 || typeof parsed.success !== "boolean" || typeof parsed.timestamp !== "string") {
+      throw new UpstreamError("malformed", `Gatus returned malformed endpoint ${index} result ${resultIndex}`);
+    }
+    let status: number | null;
+    // Gatus omits its zero HTTPStatus when a failed probe received no response.
+    if (!Object.hasOwn(parsed, "status") || parsed.status === 0) {
+      if (parsed.success) throw new UpstreamError("malformed", `Gatus returned malformed endpoint ${index} result ${resultIndex}`);
+      status = null;
+    } else if (typeof parsed.status === "number" && Number.isInteger(parsed.status) && parsed.status > 0 && parsed.status <= 999) {
+      status = parsed.status;
+    } else {
       throw new UpstreamError("malformed", `Gatus returned malformed endpoint ${index} result ${resultIndex}`);
     }
     const timestamp = new Date(parsed.timestamp);
     if (Number.isNaN(timestamp.getTime())) throw new UpstreamError("malformed", `Gatus returned invalid timestamp for endpoint ${index}`);
-    return { status: parsed.status, duration: parsed.duration, success: parsed.success, timestamp: timestamp.toISOString() };
+    return { status, duration: parsed.duration, success: parsed.success, timestamp: timestamp.toISOString() };
   });
   return { name: raw.name, group: raw.group, enabled: raw.enabled !== false, results };
 }

@@ -1,0 +1,8 @@
+flowchart LR
+  tree["Eligible dirty worktree and untracked source"] --> plan["Plan and preflight"]
+  plan --> authority["Exact lab-docker deploy authority"]
+  authority --> candidate["Candidate SHA-256 package and app deployment"]
+  candidate --> verify["Read-only verification and distinct human acceptance"]
+  candidate --> rollback["Prior compatible app rollback procedure"]
+  preserve["Preserve data, co-tenants and Cloudflare configuration"] -.-> candidate
+  planned["Future local Helm and guarded T7 tooling"] -. "Separate activation gate" .-> authority

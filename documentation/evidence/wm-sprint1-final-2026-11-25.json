@@ -1,0 +1,170 @@
+{
+  "completed_source_verification_at_utc": "2026-11-25T17:58:58.402509+00:00",
+  "scope": "WM Sprint 1 source/tooling delivery ready for human review; no deployed verification or human acceptance",
+  "stories": {
+    "WM-13": [
+      "WM-52",
+      "WM-53",
+      "WM-54",
+      "WM-55"
+    ],
+    "WM-19": [
+      "WM-68",
+      "WM-69",
+      "WM-70",
+      "WM-71"
+    ],
+    "WM-14": [
+      "WM-56",
+      "WM-57",
+      "WM-58",
+      "WM-59"
+    ]
+  },
+  "dependency_order": [
+    "WM-13",
+    "WM-19",
+    "WM-14"
+  ],
+  "live_jira_at_start": {
+    "board": 2,
+    "sprint": 78,
+    "state": "active",
+    "dates": [
+      "2026-11-25",
+      "2026-12-09"
+    ],
+    "story_and_subtask_state": "To Do",
+    "jira_mutations": false
+  },
+  "git": {
+    "branch": "main",
+    "head": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+    "local_origin_main": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+    "new_branch_commit_push": false,
+    "existing_user_changes_preserved": true
+  },
+  "verification": {
+    "fresh_python_baseline": {
+      "tests": 73,
+      "exit": 0,
+      "context": "Isolated original source reconstruction"
+    },
+    "final_python_helm_planner": {
+      "command": "python3 -m unittest discover -s tests",
+      "tests": 117,
+      "seconds": 74.08,
+      "exit": 0,
+      "context": "Actual worktree; explicit pinned Helm and byte-matched isolated js-yaml dependency tree"
+    },
+    "helm": {
+      "tests_in_combined_suite": 13,
+      "strict_lint": 0,
+      "deterministic_render": true,
+      "local_package_and_equal_render": true,
+      "published_or_installed": false
+    },
+    "planner": {
+      "tests_in_combined_suite": 16,
+      "native_admission": false,
+      "setup_and_recovery": "Fake adapters and inspection inventory only"
+    },
+    "npm_test": {
+      "tests": 187,
+      "exit": 0
+    },
+    "server_tests": {
+      "tests": 132,
+      "exit": 0
+    },
+    "server_coverage_percent": {
+      "statements": 98.75,
+      "branches": 90.89,
+      "functions": 96.84,
+      "lines": 98.75
+    },
+    "server_coverage_scope": {
+      "configuration": "vitest.server.config.ts",
+      "existing_exclusions": [
+        "server/src/main.ts",
+        "server/src/source.ts"
+      ],
+      "configuration_changed": false,
+      "threshold_each": 90
+    },
+    "lint_typecheck_browser_build_server_build": "All exit 0 in a byte-matched temporary application mirror with locked dependencies",
+    "strict_python": {
+      "tool": "Pyright 1.1.408",
+      "errors": 0,
+      "warnings": 0,
+      "new_files_checked": 8
+    },
+    "bash_syntax": {
+      "exit": 0
+    },
+    "git_diff_whitespace": {
+      "exit": 0
+    },
+    "new_artifact_whitespace_and_newline": {
+      "exit": 0
+    },
+    "application_mirror": {
+      "matching_files": 70,
+      "source_manifest_sha256": "e23900cd9976705b1cd0e52c94220ac339917f72066f85f48027c76cf8990a74",
+      "workspace_dependencies_replaced": false
+    },
+    "independent_source_review": "No residual actionable findings after test-driven fixes"
+  },
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "24.15.0",
+    "npm": "11.12.1",
+    "helm": "4.3.2+g8346aaa",
+    "pyright": "1.1.408",
+    "js_yaml": "4.3.1"
+  },
+  "remaining_limits": [
+    "Workspace cloud-evicted dependencies are not repaired; application checks used matching source and locked dependencies in a temporary copy",
+    "Existing HTTP integration test used a temporary loopback server and closed it in finally; no validation runtime listener was provisioned",
+    "Native volume/resource/tool admission, real image-only encryption, VM/Keychain provisioning, backing/cache paths, quotas/Retain behavior, runtime identity/network enforcement, persistence/recovery and human acceptance remain future work",
+    "Synthetic image digests identify no built or published application artifact; actual target approval and native adapters remain CO-02.05/later work",
+    "No deployment, cloud/Cloudflare change, credentials, real-data copy, backup/restore or destructive cleanup occurred"
+  ],
+  "source_manifest_sha256": "cc9df5ce692f855738dd6204e6b5abf26091d688d0d19bb82d7787e814467315",
+  "source_sha256": {
+    "deploy/helm/workspace-monitor/Chart.yaml": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496",
+    "deploy/helm/workspace-monitor/README.md": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081",
+    "deploy/helm/workspace-monitor/templates/_helpers.tpl": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e",
+    "deploy/helm/workspace-monitor/templates/api.yaml": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab",
+    "deploy/helm/workspace-monitor/templates/persistence.yaml": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf",
+    "deploy/helm/workspace-monitor/templates/portal-config.yaml": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e",
+    "deploy/helm/workspace-monitor/templates/portal.yaml": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b",
+    "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5",
+    "deploy/helm/workspace-monitor/templates/services.yaml": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168",
+    "deploy/helm/workspace-monitor/values-local.yaml": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e",
+    "deploy/helm/workspace-monitor/values.schema.json": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe",
+    "deploy/helm/workspace-monitor/values.yaml": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43",
+    "deployment/ENVIRONMENTS.md": "064e0b7f4cc15cb523c98faa21eaafc74b3b893f5046504fdcc6e11d8df784ee",
+    "deployment/PORTAL_ROLLBACK.md": "8ff9c4b4b03723baaca0fd083eae285e0b3b2dc311b6daeecf84e4e1fb0bac25",
+    "deployment/scripts/check-lab-evidence.py": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71",
+    "deployment/scripts/deploy-lab-docker.sh": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
+    "documentation/evidence/wm-sprint1-baseline-2026-11-25.json": "9aa129879b89ea4aefa7b24f9d97817e5a939842482a645f4acd4ce832f376c4",
+    "documentation/evidence/wm-sprint1-final-application-2026-11-25.json": "e5a63077d8ffe920151d4bce0a0a0aabde2c4bc664208cd74461dc55ecdb998a",
+    "documentation/evidence/wm-sprint1-wm13-local-2026-11-25.json": "6e129b65b9ad61a131bfbf411d4d79db4fd645fdcfdbef81364a526529db6771",
+    "documentation/evidence/wm-sprint1-wm14-local-2026-11-25.json": "9492e16fe2cd28a14030e78b99a78270e6a7d57f057c03de93461596910a3660",
+    "documentation/evidence/wm-sprint1-wm19-local-2026-11-25.json": "4d9a7723bec7a1fe8e40f539d6281652364adfa182e2b0d3ebdea879b3cb6292",
+    "documentation/validation-provisioning-plan.md": "89c876e7b13c9367b24f7da02d36251c6dbf12fd13aa8e8dcaa5767ce249af47",
+    "documentation/wm-sprint-1-implementation.md": "a5c667a60bfafa2acf36a8bd1692053eed02ace92937bd4ac0519f7a7cb92fb0",
+    "package-lock.json": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e",
+    "package.json": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d",
+    "scripts/check_application_helm.py": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a",
+    "scripts/plan-validation-environment.py": "9f43d01ac8fa4b07094e8922ff79d636b87a0a1ee3c9536554db58752a368634",
+    "src/lab_observability/validation_planner.py": "9434f817a9ed8e76a4eba46e45d3238ebd9979c5bbf92070c1dc13c2029bd269",
+    "tests/fixtures/validation-environment-example.json": "645f3fb02df167a40cec7b3f33c2575c632818bd05ef8b00d06881c2fd67bc0a",
+    "tests/test_application_helm.py": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33",
+    "tests/test_lab_compose_coexistence.py": "5cec220d900c9dde757d60afc0d5b7b1c8a2417dbc7888c9b55710fbf6038c42",
+    "tests/test_lab_docker_stack.py": "cecdf34e29b16935ce0d3e9274e2d7bd73bededbb65147ae94c81f8f7f31096b",
+    "tests/test_lab_evidence.py": "5af4530ad7212220fb4ba94ecf791b6aab8ea130e39b859864c670683e91bab3",
+    "tests/test_validation_planner.py": "c402ccb1201dde6cc617dd74e199274a9f7974d9b3409f7fcc1961a8c853764e"
+  }
+}

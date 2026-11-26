@@ -1,6 +1,6 @@
 # Workspace Monitor Cloud Operations Threat Model
 
-Status: Sprint 9 discovery supplement; no infrastructure or persistent-data mutation is authorized.
+Status: threat-model supplement for the multi-sprint [cloud-operations work plan](cloud-operations-work-plan.md). This framing change grants no new infrastructure or persistent-data mutation authority.
 
 This repository-scoped model supplements, and does not replace or modify, the [Sprint 8 safe synthetic journeys threat model](sprint-8-threat-model.md). Sprint 8 remains in progress. This model covers the existing Workspace Monitor runtime plus the proposed cloud delivery, backup, restore, upgrade, rollback, and disaster-recovery surfaces.
 
@@ -8,7 +8,7 @@ This repository-scoped model supplements, and does not replace or modify, the [S
 
 Workspace Monitor is an authenticated operational portal and same-origin API for a development lab. It aggregates a versioned service catalog, Gatus reachability evidence, Prometheus metrics, Kubernetes topology and bounded logs/events, persistent incident operations, Cloudflare Access identity and authorization audit, private PostgreSQL observability, and a disabled synthetic-journey foundation.
 
-The current primary runtime is one Docker Compose deployment on the lab host. A pinned monitoring Helm dependency chart exists, but it does not deploy the portal/API and is not yet a certified cloud application release. Sprint 9 proposes a second, isolated Kubernetes deployment path while preserving the Docker Compose lab profile until an explicit replacement decision is made.
+The current primary runtime is one Docker Compose deployment on the lab host. A pinned monitoring Helm dependency chart exists, but it does not deploy the portal/API and is not yet a certified cloud application release. The cloud-operations program proposes a second, isolated Kubernetes deployment path while preserving the Docker Compose lab profile until an explicit replacement decision is made.
 
 Assets requiring protection include:
 
@@ -54,7 +54,7 @@ Assets requiring protection include:
 - No cloud provider, account, region, Kubernetes service, registry, CI provider, secret backend, ingress controller, TLS issuer, storage class, backup destination, budget, RPO/RTO, or DR target is approved yet.
 - The current Cloudflare Tunnel, Access, DNS, and public routing remain outside repository ownership.
 - The Docker Compose lab profile remains supported and available during cloud-path work.
-- The existing Sprint 8 journeys remain independently disabled. Their live identities, persistence, schedules, and mutations are outside Sprint 9 unless explicitly added to cloud certification.
+- The existing Sprint 8 journeys remain independently disabled. Their live identities, persistence, schedules, and mutations are outside the cloud-operations program unless explicitly added to cloud certification.
 - The initial Kubernetes application release should run one API replica while it uses SQLite. Horizontal API replicas require an approved shared-data architecture or a database migration; a shared RWO SQLite PVC is not an HA design.
 - Cluster snapshots alone are not assumed to be application-consistent PostgreSQL backups.
 - Missing evidence, missing credentials, failed backups, failed scans, and failed policy checks are explicit failures and never healthy or promotable states.
@@ -121,7 +121,7 @@ Relevant failures include single-node local storage loss, API SQLite preventing 
 
 Required controls include capacity alerts, backup-age and restore-age evidence, artifact and cloud-resource retention, expiry labels, billing alerts, automated non-destructive inventory, explicit teardown approval, independent health evidence where justified, and a documented degraded lab fallback.
 
-Current scope decision S9-D007 sets an absolute $0 AWS out-of-pocket ceiling and defers EKS certification. Sprint 9 therefore creates no AWS account or resource. The AWS threats and controls remain design requirements for the future-work bucket and must be re-evaluated against then-current services, prices, and authorization before provisioning.
+Current scope decision S9-D007 sets an absolute $0 AWS out-of-pocket ceiling and defers EKS certification. The cloud-operations program therefore creates no AWS account or resource. The AWS threats and controls remain design requirements for the future-work bucket and must be re-evaluated against then-current services, prices, and authorization before provisioning.
 
 Current scope decision S9-D011 also limits GitHub Actions to validation only. Current CI has no package-write or deployment authority, publishes no deployable image or chart, and cannot reach or mutate the lab. GHCR publication, signing, promotion, and deployment threats remain future-work design requirements and require re-evaluation before those permissions are introduced.
 

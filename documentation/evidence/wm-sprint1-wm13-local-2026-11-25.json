@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-25",
+  "story": "WM-13 / CO-01.04",
+  "subtasks": [
+    "WM-52",
+    "WM-53",
+    "WM-54",
+    "WM-55"
+  ],
+  "scope": "Local source and generated-fixture simulation only; no deployed verification or human acceptance.",
+  "baseline_commit": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+  "worktree": "Uncommitted targeted changes; all preexisting planning modifications and untracked files preserved.",
+  "python": "3.14.6",
+  "success_criteria": [
+    "All plan/preflight/status/verify paths select only read-only simulated external calls, including SSH dispatch.",
+    "Missing, malformed, unavailable, and nonzero evidence fails without deploy or runtime writes.",
+    "Deployment archives preserve exact generated tracked-modification and eligible-untracked bytes, without Git provenance or staging.",
+    "Generated environment, secret, SQLite/sidecar, runtime, dependency, build-output and persistent-data canaries are excluded.",
+    "Archive SHA-256 matches the printed candidate identity; reviewed Compose .env.example remains packaged.",
+    "Existing Compose services, SQLite paths, prior-image rollback scope and provenance contracts pass regression checks.",
+    "Occupied 3100 listener rows must all be exact loopback and match the running Compose portal container publication from 8080/tcp.",
+    "Supporting readiness validates pinned response contracts; Gatus requires valid nonempty Prometheus samples without inferring endpoint/business success.",
+    "Duplicate JSON keys, nonfinite JSON constants, malformed port-map values, duplicate metric labels, absent parser source and missing Python fail explicitly without echoing evidence."
+  ],
+  "tdd": [
+    {
+      "suite": "initial focused coexistence red run",
+      "tests": 5,
+      "failing_subcases": 14,
+      "seconds": 31.108
+    },
+    {
+      "suite": "additional nested runtime-secrets archive red run",
+      "tests": 1,
+      "failures": 1
+    },
+    {
+      "suite": "additional nested runtime-secrets archive green run",
+      "tests": 1,
+      "failures": 0,
+      "seconds": 0.255
+    },
+    {
+      "suite": "independent-review port and supporting-body red run",
+      "tests": 2,
+      "failing_subcases": 15,
+      "seconds": 31.992
+    },
+    {
+      "suite": "parser socket/label adversarial red run",
+      "tests": 6,
+      "failing_subcases": 2,
+      "seconds": 3.956
+    },
+    {
+      "suite": "duplicate/nonfinite JSON red run",
+      "tests": 1,
+      "failing_subcases": 2,
+      "seconds": 0.483
+    },
+    {
+      "suite": "port-map shape and pinned Grafana field red run",
+      "tests": 6,
+      "failing_subcases": 3,
+      "seconds": 2.974
+    },
+    {
+      "suite": "missing validator preflight red run",
+      "tests": 1,
+      "failing_subcases": 1,
+      "seconds": 1.486
+    }
+  ],
+  "verification": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_lab*py'",
+      "tests": 36,
+      "seconds": 49.095,
+      "exit": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests",
+      "tests": 79,
+      "seconds": 45.324,
+      "exit": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_lab_compose_coexistence.py",
+      "tests": 6,
+      "seconds": 25.983,
+      "exit": 0,
+      "note": "Final focused rerun includes all new cases."
+    },
+    {
+      "command": "bash -n deployment/scripts/deploy-lab-docker.sh",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check -- <changed tracked WM-13 paths>",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_lab*py'",
+      "tests": 45,
+      "seconds": 79.864,
+      "exit": 0,
+      "note": "Final independent-review regression gate: existing lab tests, generated boundaries, and pure evidence-parser adversarial cases."
+    },
+    {
+      "command": "HELM=<isolated Helm 4.3.2+g8346aaa> WM_TEST_NODE_MODULES=<isolated dependency mirror> python3 -m unittest discover -s tests",
+      "tests": 101,
+      "seconds": 93.644,
+      "exit": 0,
+      "note": "Expanded Python suite includes WM-19 offline chart tests; WM-14 implementation had not yet started."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_lab_compose_coexistence.py -k prerequisites",
+      "tests": 1,
+      "seconds": 2.507,
+      "exit": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_lab_compose_coexistence.py -k dirty",
+      "tests": 1,
+      "seconds": 0.335,
+      "exit": 0,
+      "note": "Final explicit packaged-helper assertion."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_lab_docker_stack.py -k remote_deploy",
+      "tests": 1,
+      "seconds": 0.257,
+      "exit": 0,
+      "note": "Final existing archive fixture asserts packaged helper."
+    },
+    {
+      "command": "pyright deployment/scripts/check-lab-evidence.py tests/test_lab_evidence.py tests/test_lab_compose_coexistence.py",
+      "tool_version": "1.1.408",
+      "errors": 0,
+      "warnings": 0,
+      "exit": 0
+    },
+    {
+      "command": "bash -n deployment/scripts/deploy-lab-docker.sh",
+      "exit": 0,
+      "note": "After independent-review fixes."
+    },
+    {
+      "command": "git diff --check -- deployment tests",
+      "exit": 0,
+      "note": "After independent-review fixes."
+    }
+  ],
+  "source_sha256": {
+    "deployment/scripts/deploy-lab-docker.sh": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
+    "deployment/ENVIRONMENTS.md": "064e0b7f4cc15cb523c98faa21eaafc74b3b893f5046504fdcc6e11d8df784ee",
+    "deployment/PORTAL_ROLLBACK.md": "8ff9c4b4b03723baaca0fd083eae285e0b3b2dc311b6daeecf84e4e1fb0bac25",
+    "tests/test_lab_docker_stack.py": "cecdf34e29b16935ce0d3e9274e2d7bd73bededbb65147ae94c81f8f7f31096b",
+    "tests/test_lab_compose_coexistence.py": "5cec220d900c9dde757d60afc0d5b7b1c8a2417dbc7888c9b55710fbf6038c42",
+    "deployment/scripts/check-lab-evidence.py": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71",
+    "tests/test_lab_evidence.py": "5af4530ad7212220fb4ba94ecf791b6aab8ea130e39b859864c670683e91bab3"
+  },
+  "limitations": [
+    "All external Docker, SSH, HTTP, disk-space, port-listener and secret-metadata results are simulated; no lab observations are claimed.",
+    "Remote read-only commands inspect the existing release and never upload unpublished local candidate sources.",
+    "Port admission compares read-only socket and Docker metadata; it does not prove privileged socket-process attribution or eliminate changes between observation and mutation.",
+    "Readiness and scrape-response validation does not prove authenticated browser acceptance, all monitored endpoint health, business correctness, provider connectivity, or recovery.",
+    "The deployed host Python/validator prerequisite is unverified; this sprint installs nothing and missing prerequisites fail explicitly.",
+    "No deployment, live service changes, backup, restore, or human acceptance is claimed.",
+    "Application/server JavaScript checks and server coverage are recorded separately by the sprint verification run."
+  ],
+  "primary_response_contract_sources": {
+    "prometheus_3.13.1": [
+      "https://raw.githubusercontent.com/prometheus/prometheus/v3.13.1/web/web.go",
+      "https://raw.githubusercontent.com/prometheus/prometheus/v3.13.1/cmd/prometheus/main.go"
+    ],
+    "blackbox_0.28.0": "https://raw.githubusercontent.com/prometheus/blackbox_exporter/v0.28.0/main.go",
+    "grafana_13.1.0": "https://raw.githubusercontent.com/grafana/grafana/v13.1.0/pkg/api/http_server.go",
+    "gatus_5.34.0": "https://raw.githubusercontent.com/TwiN/gatus/v5.34.0/api/api.go"
+  }
+}

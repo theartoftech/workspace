@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" compressed="false" type="device">
+  <diagram id="workspace-monitor-incident-identity-flow" name="Identity and incident operations workflow">
+    <mxGraphModel dx="1500" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="850" math="0" shadow="0" background="#f7f9fc">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cell-1" value="" style="rounded=1;arcSize=12;html=0;fillColor=#fff0db;strokeColor=#a9762a;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="45.0" y="150.0" width="300.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-2" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e5f0ff;strokeColor=#316cab;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="440.0" y="150.0" width="360.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-3" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e5f0ff;strokeColor=#316cab;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="920.0" y="150.0" width="440.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-4" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e2f4ee;strokeColor=#36806b;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="440.0" y="385.0" width="360.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-5" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e5f0ff;strokeColor=#316cab;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="920.0" y="385.0" width="440.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-6" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e2f4ee;strokeColor=#36806b;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="45.0" y="640.0" width="340.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-7" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e2f4ee;strokeColor=#36806b;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="540.0" y="640.0" width="350.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-8" value="" style="rounded=1;arcSize=12;html=0;fillColor=#e5f0ff;strokeColor=#316cab;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="1045.0" y="640.0" width="370.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-9" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-1" target="cell-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-10" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-2" target="cell-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-11" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-2" target="cell-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-12" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-3" target="cell-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-13" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7428571428571429;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-5" target="cell-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140.0" y="555.0" />
+              <mxPoint x="800.0" y="555.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-14" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.4166666666666667;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-6" target="cell-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-15" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#52647b;strokeWidth=2.4;exitX=1.0;exitY=0.4166666666666667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1" source="cell-7" target="cell-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-16" value="Identity and incident operations workflow" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=27.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="29.0" y="17.7" width="553.0" height="32.4" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-17" value="Origin validation, role checks and persistent audit remain separate from application credentials." style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=16.0;fontStyle=0;fontColor=#4c6177;strokeColor=none;fillColor=none;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="29.0" y="57.6" width="683.6666666666666" height="19.2" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-18" value="Auth decisions" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=14.0;fontStyle=0;fontColor=#40546c;strokeColor=none;fillColor=#f7f9fc;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="632.0" y="307.4" width="100.0" height="16.8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-19" value="Mutation path" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=14.0;fontStyle=0;fontColor=#40546c;strokeColor=none;fillColor=#f7f9fc;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="1152.0" y="307.4" width="95.0" height="16.8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-20" value="Atomic state + audit" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=14.0;fontStyle=0;fontColor=#40546c;strokeColor=none;fillColor=#f7f9fc;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="897.0" y="527.4" width="133.0" height="16.8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-21" value="Health conditions" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=14.0;fontStyle=0;fontColor=#40546c;strokeColor=none;fillColor=#f7f9fc;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="387.0" y="659.4" width="117.0" height="16.8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-22" value="Readback" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=14.0;fontStyle=0;fontColor=#40546c;strokeColor=none;fillColor=#f7f9fc;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="925.0" y="662.4" width="72.0" height="16.8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-23" value="User + Cloudflare Access" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-1" vertex="1" connectable="0">
+          <mxGeometry x="37.0" y="12.800000000000011" width="226.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-24" value="Signed assertion reaches origin" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-1" vertex="1" connectable="0">
+          <mxGeometry x="40.33333333333333" y="39.5" width="219.33333333333334" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-25" value="No trusted browser actor field" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-1" vertex="1" connectable="0">
+          <mxGeometry x="47.0" y="63.5" width="206.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-26" value="API verifies JWT + exact mapping" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-2" vertex="1" connectable="0">
+          <mxGeometry x="32.0" y="12.800000000000011" width="296.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-27" value="Signature, audience, issuer, expiry" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-2" vertex="1" connectable="0">
+          <mxGeometry x="60.005208333333314" y="39.5" width="239.98958333333334" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-28" value="Viewer / Operator / Administrator" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-2" vertex="1" connectable="0">
+          <mxGeometry x="66.0078125" y="63.5" width="227.984375" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-29" value="Read or mutation authorization" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-3" vertex="1" connectable="0">
+          <mxGeometry x="83.0" y="12.800000000000011" width="274.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-30" value="Viewer reads; Operator changes incidents" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-3" vertex="1" connectable="0">
+          <mxGeometry x="75.3359375" y="39.5" width="289.328125" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-31" value="Administrator reads authentication audit" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-3" vertex="1" connectable="0">
+          <mxGeometry x="83.0" y="63.5" width="274.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-32" value="Authentication audit SQLite" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-4" vertex="1" connectable="0">
+          <mxGeometry x="57.5" y="12.800000000000011" width="245.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-33" value="Bounded authentication/denial events" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-4" vertex="1" connectable="0">
+          <mxGeometry x="50.166666666666686" y="39.5" width="259.66666666666663" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-34" value="No assertions or credentials stored" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-4" vertex="1" connectable="0">
+          <mxGeometry x="59.0" y="63.5" width="242.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-35" value="Incident mutation guards" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-5" vertex="1" connectable="0">
+          <mxGeometry x="108.5" y="12.800000000000011" width="223.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-36" value="Same-origin, role, expectedVersion" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-5" vertex="1" connectable="0">
+          <mxGeometry x="98.33854166666663" y="39.5" width="243.32291666666666" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-37" value="Reject actor/role injection + conflicts" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-5" vertex="1" connectable="0">
+          <mxGeometry x="94.83333333333337" y="63.5" width="250.33333333333334" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-38" value="Inventory evaluation" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-6" vertex="1" connectable="0">
+          <mxGeometry x="78.5" y="12.799999999999955" width="183.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-39" value="Background interval: 30 seconds" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-6" vertex="1" connectable="0">
+          <mxGeometry x="56.33333333333333" y="39.5" width="227.33333333333334" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-40" value="Unavailable evidence stays explicit" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-6" vertex="1" connectable="0">
+          <mxGeometry x="49.0" y="63.5" width="242.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-41" value="Incident SQLite + audit" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-7" vertex="1" connectable="0">
+          <mxGeometry x="73.0" y="12.799999999999955" width="204.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-42" value="Open / recur / acknowledge" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-7" vertex="1" connectable="0">
+          <mxGeometry x="78.5" y="39.5" width="193.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-43" value="Declare / silence / resolve" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-7" vertex="1" connectable="0">
+          <mxGeometry x="84.16666666666663" y="63.5" width="181.66666666666666" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-44" value="Recovery alone does not resolve" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-7" vertex="1" connectable="0">
+          <mxGeometry x="60.83333333333337" y="87.5" width="228.33333333333334" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-45" value="Portal incident detail + timeline" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=18.0;fontStyle=1;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-8" vertex="1" connectable="0">
+          <mxGeometry x="48.0" y="12.799999999999955" width="274.0" height="21.599999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-46" value="Evidence, runbook and operator reason" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-8" vertex="1" connectable="0">
+          <mxGeometry x="48.5" y="39.5" width="273.0" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-47" value="No automatic infrastructure remediation" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#142940;strokeColor=none;fillColor=none;" parent="cell-8" vertex="1" connectable="0">
+          <mxGeometry x="48.83333333333326" y="63.5" width="272.3333333333333" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-48" value="Operator acceptance is recorded historically; Viewer/Administrator public-browser acceptance remains open. No email sender is implemented." style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;resizable=1;fontFamily=Arial;fontSize=15.0;fontStyle=0;fontColor=#4c6177;strokeColor=none;fillColor=none;" parent="cell-8" vertex="1" connectable="0">
+          <mxGeometry x="-1016.0" y="174.5" width="957.9947916666666" height="18.0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

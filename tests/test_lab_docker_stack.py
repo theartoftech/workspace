@@ -524,6 +524,7 @@ fi
             self.assertTrue(any(path.endswith("deploy/portal/Dockerfile") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deploy/inventory-api/Dockerfile") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deployment/scripts/rotate-kubernetes-inventory-token.sh") for path in synchronized_paths))
+            self.assertTrue(any(path.endswith("deployment/scripts/check-lab-evidence.py") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deployment/scripts/install-kubernetes-token-rotation.sh") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deployment/systemd/workspace-monitor-kubernetes-token-rotation.service") for path in synchronized_paths))
             self.assertTrue(any(path.endswith("deployment/systemd/workspace-monitor-kubernetes-token-rotation.timer") for path in synchronized_paths))
@@ -669,6 +670,14 @@ if [[ " $* " == *" --write-out "* ]]; then
     else printf '401'; fi
     exit 0
 fi
+if [[ " $* " == *" http://127.0.0.1:3100/healthz"* ]]; then
+    printf 'healthy'
+    exit 0
+fi
+if [[ " $* " == *" http://127.0.0.1:9090/-/ready"* ]]; then printf 'Prometheus Server is Ready.'; exit 0; fi
+if [[ " $* " == *" http://127.0.0.1:3000/api/health"* ]]; then printf '{"database":"ok"}'; exit 0; fi
+if [[ " $* " == *" http://127.0.0.1:9115/-/healthy"* ]]; then printf 'Healthy'; exit 0; fi
+if [[ " $* " == *" http://127.0.0.1:8085/metrics"* || " $* " == *" http://127.0.0.1:8186/metrics"* ]]; then printf 'go_goroutines 3'; exit 0; fi
 if [[ " $* " == *"/tools/gatus-internal/api/v1/endpoints/statuses"* ]]; then
     printf '[{"name":"cpq-demo-ready-internal"},{"name":"portfolio-home-internal"}]'
 elif [[ " $* " == *"/api/v1/inventory?environment=all"* ]]; then

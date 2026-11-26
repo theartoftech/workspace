@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "verification_scope": "Bounded read-only postdeployment checks after user-operated redeployment; no deployment, restart, credential, configuration, database-content, or Jira operations",
+  "observed_at_utc": "2026-11-26T02:35:55.676944+00:00",
+  "source_checksums": {
+    "server/src/gatus.ts": {
+      "local": "c3515da590e287631a0fe7b3477443313764a6778d66ae9e1fe9d80e84646987",
+      "deployed": "c3515da590e287631a0fe7b3477443313764a6778d66ae9e1fe9d80e84646987",
+      "matches": true
+    },
+    "deployment/scripts/deploy-lab-docker.sh": {
+      "local": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
+      "deployed": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
+      "matches": true
+    },
+    "deployment/scripts/check-lab-evidence.py": {
+      "local": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71",
+      "deployed": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71",
+      "matches": true
+    }
+  },
+  "checks": {
+    "status": {
+      "exit_code": 0,
+      "passed": true
+    },
+    "verify": {
+      "exit_code": 0,
+      "passed": true
+    },
+    "preflight": {
+      "exit_code": 0,
+      "passed": true
+    }
+  },
+  "live": {
+    "all_project_containers_running": true,
+    "application_containers": [
+      {
+        "container_revision": "candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "health": "healthy",
+        "image_id": "sha256:3a22836df637c38c55a66268811f44a7486850671121340f7dbc17bbf03ead77",
+        "image_reference": "workspace-monitor-portal:candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "image_revision": "candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "marker_matches_container_revision": true,
+        "marker_matches_image_revision": true,
+        "marker_matches_image_tag": true,
+        "restart_count": 0,
+        "running": true,
+        "service": "portal",
+        "started_at": "2026-11-26T02:29:57.018264875Z"
+      },
+      {
+        "container_revision": "candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "health": "healthy",
+        "image_id": "sha256:f6f4e2f2f13fbe6b1cd66173d3f7f5d52a78675e6ea6118263b068fc6b9b0b96",
+        "image_reference": "workspace-monitor-inventory-api:candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "image_revision": "candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d",
+        "marker_matches_container_revision": true,
+        "marker_matches_image_revision": true,
+        "marker_matches_image_tag": true,
+        "restart_count": 0,
+        "running": true,
+        "service": "inventory-api",
+        "started_at": "2026-11-26T02:29:56.869725812Z"
+      }
+    ],
+    "gatus_projection": {
+      "endpoint_count": 7,
+      "failed_no_status_record_metadata": [],
+      "failed_records_omitting_status": 0,
+      "failed_records_zero_status": 0,
+      "history_record_count": 350,
+      "invalid_required_types_count": 0,
+      "missing_duration_count": 0,
+      "observed_at_utc": "2026-11-26T02:35:55.676712+00:00",
+      "omitted_status_success_true_count": 0
+    },
+    "observed_at_utc": "2026-11-26T02:35:55.676944+00:00",
+    "project_container_count": 9,
+    "successful_deploy_marker": "candidate-b73c79fbcf43e8278c8de6c6b31776f634eae6f37b5acc0cdbfcf9269a74c07d"
+  },
+  "limitations": [
+    "Read-only verification probes produce normal authentication audit records and may invoke existing retention behavior; no byte-for-byte database preservation claim.",
+    "No omitted-status failed history records were present in the sampled 350 records. The compatibility edge case is established by local regression tests and deployed source identity, not by inducing a live failure.",
+    "Anonymous checks do not establish Viewer or Operator role authorization or mutation acceptance.",
+    "No cAdvisor investigation performed; status only establishes the sampled running state.",
+    "Initial selected metadata projection used api instead of inventory-api and failed explicitly before emitting a report; corrected read-only projection succeeded.",
+    "Default sandbox blocked SSH; scoped network escalation succeeded. No automatic approval review rejection occurred.",
+    "No raw Gatus payload, monitored URLs, errors, conditions, credentials, logs, or database contents copied."
+  ],
+  "client_date": "2026-11-25",
+  "observed_at_local": "2026-11-25T21:35:55.676944-05:00",
+  "signed_in_browser_refresh": {
+    "site": "https://monitor.jefferyhaynes.net/",
+    "assembled_at_local": "2026-11-25T21:32:55-05:00",
+    "interaction": "Manual monitoring-data refresh through the existing signed-in internal browser",
+    "healthy_services": 6,
+    "total_services": 6,
+    "failing_services": 0,
+    "degraded_services": 0,
+    "stale_services": 0,
+    "sources_available": 4,
+    "total_sources": 4,
+    "reachability_conflicts": 0,
+    "gatus_internal_available": true,
+    "gatus_public_path_available": true,
+    "current_gatus_observation_at_local": "2026-11-25T21:32:54-05:00",
+    "kubernetes_available": true,
+    "incident_settings_role_mutations": false,
+    "full_multi_role_acceptance": false
+  },
+  "conclusion": "Fixed source and new application candidate are deployed; read-only command gates and signed-in refreshed overview pass. No malformed-Gatus collector error observed.",
+  "scope_boundary": "Verification of this user-operated Compose redeployment only. No additional deployment, configuration, credentials, incident transitions, Cloudflare or Jira changes; no Helm/T7 provisioning."
+}

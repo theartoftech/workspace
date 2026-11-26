@@ -1,0 +1,84 @@
+{
+  "evidence_time_utc": "2026-11-25T17:34:02.151052+00:00",
+  "head": "189a921c22849af96b44cf4cc1f9df4f5a51fd49",
+  "workspace": "/Users/jeffhaynes/Documents/ChatGPT/Workspace Monitor",
+  "verification_mirror": "/private/tmp/wm-sprint1-verification",
+  "checks": {
+    "npm test": {
+      "exit_code": 0,
+      "test_files": 22,
+      "tests": 187,
+      "passed": 187,
+      "log": "/private/tmp/wm-sprint1-final-application-logs/test.log"
+    },
+    "npm run test:server:coverage": {
+      "exit_code": 0,
+      "test_files": 17,
+      "tests": 132,
+      "passed": 132,
+      "percent": {
+        "statements": 98.75,
+        "branches": 90.89,
+        "functions": 96.84,
+        "lines": 98.75
+      },
+      "log": "/private/tmp/wm-sprint1-final-application-logs/coverage.log"
+    },
+    "npm run lint": {
+      "exit_code": 0,
+      "log": "/private/tmp/wm-sprint1-final-application-logs/lint.log"
+    },
+    "npm run typecheck": {
+      "exit_code": 0,
+      "log": "/private/tmp/wm-sprint1-final-application-logs/typecheck.log"
+    },
+    "npm run build": {
+      "exit_code": 0,
+      "transformed_modules": 5175,
+      "log": "/private/tmp/wm-sprint1-final-application-logs/build.log"
+    },
+    "npm run build:server": {
+      "exit_code": 0,
+      "log": "/private/tmp/wm-sprint1-final-application-logs/build-server.log"
+    }
+  },
+  "dependency_refresh": {
+    "command": "npm ci --ignore-scripts --offline --no-audit --no-fund --cache /private/tmp/wm-sprint1-npm-cache",
+    "exit_code": 0,
+    "packages": 358,
+    "lock": "current workspace package-lock.json",
+    "workspace_dependency_mutations": false,
+    "log": "/private/tmp/wm-sprint1-final-application-logs/npm-ci.log"
+  },
+  "source_provenance": {
+    "files_verified": 70,
+    "workspace_mirror_mismatches": [],
+    "changes_since_original_application_baseline": [
+      "package-lock.json",
+      "package.json"
+    ],
+    "aggregate_source_sha256": "e23900cd9976705b1cd0e52c94220ac339917f72066f85f48027c76cf8990a74",
+    "records": "/private/tmp/wm-sprint1-final-application-logs/source-hashes-copy.json",
+    "method": "Copied each current source file with shutil.copyfile to isolated staging to read macOS cloud-evicted files, then compared SHA256 against exact tested mirror bytes."
+  },
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v24.15.0",
+    "npm": "11.12.1",
+    "vitest": "3.2.7",
+    "vite": "7.3.6"
+  },
+  "scope": "Final local source checks only; no deployment, live lab service changes, provisioning, credential creation, runtime security enforcement, or human acceptance. Existing authorized HTTP integration test binds a temporary port0 loopback socket and closes it in finally. Typecheck, browser build and server build executed sequentially. Helm checks are run separately by root and are not claimed here.",
+  "server_coverage_scope": {
+    "configuration": "vitest.server.config.ts",
+    "threshold_percent_each": 90,
+    "include": [
+      "server/src/**/*.ts"
+    ],
+    "preexisting_exclusions": [
+      "server/src/main.ts",
+      "server/src/source.ts"
+    ],
+    "configuration_changed": false
+  }
+}
