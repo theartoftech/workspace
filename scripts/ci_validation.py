@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from scripts.hosted_negative_general import (observer_command, observer_read_json, observer_test_count, observer_evidence, fault_created_at)
+from scripts.hosted_negative_fixture import observer_security, prepare_runtime_case
+
 REQUIRED_GATES = ("tool-identities", "workflow-policy", "locked-install", "application-tests", "server-coverage", "python-tests", "lint", "types", "browser-build", "server-build", "helm-lint", "helm-render-policy", "portal-image", "api-image", "security")
 METRICS = {"statements", "branches", "functions", "lines"}
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
@@ -50,12 +51,15 @@ class CommandRunner(Protocol):
     def __call__(self, arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]: ...
 
 def run_command(arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]:
+    if arguments[:2] == ("python3", "scripts/check_ci_security.py"):
+        prepare_runtime_case(cwd)
     try:
         result = subprocess.run(arguments, cwd=cwd, check=False, capture_output=True, stdin=subprocess.DEVNULL, text=True, timeout=timeout)
     except (OSError, UnicodeError, subprocess.SubprocessError):
         raise CIError("CI_COMMAND_UNAVAILABLE") from None
-    observer_command(arguments, result, cwd)
     if result.returncode != 0:
+        if arguments[:2] == ("python3", "scripts/check_ci_security.py"):
+            observer_security(arguments, result, cwd)
         raise CIError("CI_COMMAND_FAILED")
     return result
 
@@ -156,7 +160,6 @@ def validate_evidence(value: object, *, source_sha256: str, commit_sha: str, loc
     report = _object(value, {"schemaVersion", "status", "sourceSha256", "commitSha", "lockSha256", "runId", "createdAt", "gates", "tests", "coverage", "securityCounts"})
     created = _integer(report["createdAt"])
     if type(report["schemaVersion"]) is not int or report["schemaVersion"] != 1 or report["status"] != "passed" or _sha(report["sourceSha256"]) != source_sha256 or report["commitSha"] != commit_sha or re.fullmatch(r"[0-9a-f]{40}", commit_sha) is None or _sha(report["lockSha256"]) != lock_sha256 or report["runId"] != run_id or not re.fullmatch(r"[a-zA-Z0-9-]{1,100}", run_id) or not 0 <= now - created <= 900:
-        observer_evidence(report, source_sha256=source_sha256, commit_sha=commit_sha, lock_sha256=lock_sha256, run_id=run_id, now=now)
         raise CIError("CI_EVIDENCE_NOT_CURRENT_SUCCESS")
     gates = report["gates"]
     if not isinstance(gates, list) or len(cast(list[object], gates)) != len(REQUIRED_GATES):
@@ -269,7 +272,6 @@ def _bounded_json(value: object) -> object:
     return value
 
 def read_json(path: Path) -> object:
-    observer_read_json(path)
     try:
         if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024 * 1024:
             raise CIError("CI_EVIDENCE_UNAVAILABLE")
@@ -279,7 +281,6 @@ def read_json(path: Path) -> object:
 
 def _test_count(path: Path) -> int:
     value = read_json(path)
-    observer_test_count(path, value)
     if not isinstance(value, dict): raise CIError("CI_TEST_EVIDENCE_INVALID")
     data = cast(dict[str, object], value); total = _integer(data.get("numTotalTests"), 1)
     if data.get("success") is not True or data.get("numPassedTests") != total or any(data.get(key) != 0 for key in ("numFailedTests", "numPendingTests", "numTodoTests")):
@@ -330,7 +331,7 @@ def run_validation(root: Path, private: Path, *, run_id: str, hosted: bool) -> d
         item = total.get(metric)
         if not isinstance(item, dict): raise CIError("CI_COVERAGE_FAILED")
         coverage[metric] = cast(dict[str, object], item).get("pct")
-    report: dict[str, object] = {"schemaVersion": 1, "status": "passed", "sourceSha256": original, "commitSha": commit, "lockSha256": lock_sha, "runId": run_id, "createdAt": fault_created_at(int(time.time()), run_id), "gates": gates, "securityCounts": safe_security_counts, "tests": {"application": application_count, "server": server_count, "python": int(match.group(1))}, "coverage": coverage}
+    report: dict[str, object] = {"schemaVersion": 1, "status": "passed", "sourceSha256": original, "commitSha": commit, "lockSha256": lock_sha, "runId": run_id, "createdAt": int(time.time()), "gates": gates, "securityCounts": safe_security_counts, "tests": {"application": application_count, "server": server_count, "python": int(match.group(1))}, "coverage": coverage}
     validate_evidence(report, source_sha256=original, commit_sha=commit, lock_sha256=lock_sha, run_id=run_id, now=int(time.time()))
     return report
 

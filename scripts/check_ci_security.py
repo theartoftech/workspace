@@ -13,8 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from lab_observability.ci_security import COUNT_KEYS, SecurityError, SubprocessRunner, run_security  # noqa: E402
+from lab_observability.ci_security import COUNT_KEYS, SecurityError, run_security  # noqa: E402
 from scripts.ci_validation import source_identity  # noqa: E402
+
+from scripts.hosted_negative_fixture import FaultRunner
 
 
 class SafeParser(argparse.ArgumentParser):
@@ -41,7 +43,7 @@ def main(arguments: Sequence[str]) -> int:
             stream.flush()
             os.fsync(stream.fileno())
             try:
-                report = run_security(ROOT, SubprocessRunner(), lambda: source_identity(ROOT))
+                report = run_security(ROOT, FaultRunner(), lambda: source_identity(ROOT))
             except Exception:
                 # Unknown failures are explicit blocked evidence; exception text can
                 # contain credentials and must not cross this boundary.
