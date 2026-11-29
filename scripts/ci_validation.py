@@ -18,12 +18,6 @@ from typing import NoReturn, Protocol, cast
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-# Disposable fault evidence only; original refusals remain below.
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT))
-
-from scripts.hosted_negative_fixture import observer_security, prepare_runtime_case
-
 REQUIRED_GATES = ("tool-identities", "workflow-policy", "locked-install", "application-tests", "server-coverage", "python-tests", "lint", "types", "browser-build", "server-build", "helm-lint", "helm-render-policy", "portal-image", "api-image", "security")
 METRICS = {"statements", "branches", "functions", "lines"}
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
@@ -51,15 +45,11 @@ class CommandRunner(Protocol):
     def __call__(self, arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]: ...
 
 def run_command(arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]:
-    if arguments[:2] == ("python3", "scripts/check_ci_security.py"):
-        prepare_runtime_case(cwd)
     try:
         result = subprocess.run(arguments, cwd=cwd, check=False, capture_output=True, stdin=subprocess.DEVNULL, text=True, timeout=timeout)
     except (OSError, UnicodeError, subprocess.SubprocessError):
         raise CIError("CI_COMMAND_UNAVAILABLE") from None
     if result.returncode != 0:
-        if arguments[:2] == ("python3", "scripts/check_ci_security.py"):
-            observer_security(arguments, result, cwd)
         raise CIError("CI_COMMAND_FAILED")
     return result
 
