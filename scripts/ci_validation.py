@@ -300,7 +300,7 @@ def run_validation(root: Path, private: Path, *, run_id: str, hosted: bool) -> d
     gate("locked-install", lambda: run_command(("npm", "ci", "--ignore-scripts"), cwd=root))
     gate("workflow-policy", lambda: validate_workflow(load_workflow(root / ".github/workflows/validate.yml")))
     app_report, server_report = private / "application.json", private / "server.json"
-    gate("application-tests", lambda: run_command(("npm", "test", "--", "--maxWorkers=2", "--reporter=json"), cwd=root))
+    gate("application-tests", lambda: run_command(("npm", "test", "--", "--maxWorkers=2", "--reporter=json", "--outputFile=" + str(app_report)), cwd=root))
     application_count = _test_count(app_report)
     gate("server-coverage", lambda: run_command(("npm", "run", "test:server:coverage", "--", "--maxWorkers=2", "--reporter=json", "--outputFile=" + str(server_report), "--coverage.reportsDirectory=" + str(private / "coverage")), cwd=root))
     server_count = _test_count(server_report)
@@ -330,7 +330,7 @@ def run_validation(root: Path, private: Path, *, run_id: str, hosted: bool) -> d
         item = total.get(metric)
         if not isinstance(item, dict): raise CIError("CI_COVERAGE_FAILED")
         coverage[metric] = cast(dict[str, object], item).get("pct")
-    report: dict[str, object] = {"schemaVersion": 1, "status": "passed", "sourceSha256": original, "commitSha": commit, "lockSha256": lock_sha, "runId": run_id, "createdAt": int(time.time()), "gates": gates, "securityCounts": safe_security_counts, "tests": {"application": application_count, "server": server_count, "python": int(match.group(1))}, "coverage": coverage}
+    report: dict[str, object] = {"schemaVersion": 1, "status": "passed", "sourceSha256": original, "commitSha": commit, "lockSha256": lock_sha, "runId": run_id, "createdAt": fault_created_at(int(time.time()), run_id), "gates": gates, "securityCounts": safe_security_counts, "tests": {"application": application_count, "server": server_count, "python": int(match.group(1))}, "coverage": coverage}
     validate_evidence(report, source_sha256=original, commit_sha=commit, lock_sha256=lock_sha, run_id=run_id, now=int(time.time()))
     return report
 

@@ -17,7 +17,7 @@ import subprocess
 import sys
 from typing import NoReturn, cast
 
-CASE_ID = 'missing'
+CASE_ID = 'stale'
 ROOT = Path(__file__).resolve().parents[1]
 TEST_TITLE = "WM Sprint 2 deliberate hosted negative test"
 OWNED_TEST = "web/src/ci-negative.test.ts"
