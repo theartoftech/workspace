@@ -171,14 +171,16 @@ class SafeCommandAndSourceTests(unittest.TestCase):
 
     def test_exact_hosted_tool_versions_include_git_and_refuse_drift(self) -> None:
         versions: dict[tuple[str, ...], str] = {("python3", "--version"): "Python 3.12.3", ("node", "--version"): "v24.16.0", ("npm", "--version"): "11.13.0", ("gitleaks", "version"): "8.30.1", ("git", "--version"): "git version 2.56.1", ("helm", "version", "--template", "{{.Version}}"): "v4.3.2", ("docker", "version", "--format", "{{.Client.Version}}/{{.Server.Version}}"): "28.0.4/28.0.4", ("docker", "buildx", "version"): "github.com/docker/buildx v0.39.0 abc123"}
-        for drift in (False, True):
+        for drift in ("none", "git", "runner-buildx"):
             calls: list[tuple[str, ...]] = []
             def runner(arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]:
                 calls.append(arguments)
-                output = "git version 2.99.0" if drift and arguments == ("git", "--version") else versions[arguments]
+                output = versions[arguments]
+                if drift == "git" and arguments == ("git", "--version"): output = "git version 2.99.0"
+                if drift == "runner-buildx" and arguments == ("docker", "buildx", "version"): output = "github.com/docker/buildx v0.39.1 abc123"
                 return subprocess.CompletedProcess(list(arguments), 0, output, "")
             with patch.object(ci, "run_command", side_effect=runner):
-                if drift:
+                if drift != "none":
                     with self.assertRaises(ci.CIError): ci.verify_hosted_tools(ROOT)
                 else:
                     ci.verify_hosted_tools(ROOT); self.assertIn(("git", "--version"), calls)
@@ -266,6 +268,38 @@ class SafeCommandAndSourceTests(unittest.TestCase):
             with self.assertRaises(ci.CIError): ci.validate_security_report(value, source_sha256="a" * 64, lock_sha256="b" * 64)
 
 class RunnerIntegrationTests(unittest.TestCase):
+    def test_unknown_gate_name_cannot_disclose_a_generated_canary(self) -> None:
+        canary = "WM_GENERATED_SECRET_" + os.urandom(12).hex()
+        with tempfile.TemporaryDirectory() as directory, patch.object(ci, "run_validation", side_effect=ci.GateError(canary)), patch("sys.stderr", new_callable=io.StringIO) as errors:
+            self.assertEqual(ci.main(["--hosted", "--report", str(Path(directory) / "report.json")]), 1)
+        self.assertEqual(errors.getvalue(), "CI_VALIDATION_BLOCKED gate=validation; raw tool diagnostics withheld.\n")
+
+    def test_tool_gate_failure_names_only_fixed_gate_and_retains_no_report(self) -> None:
+        canary = "WM_GENERATED_SECRET_" + os.urandom(12).hex()
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "validation.json"
+            with patch.object(ci, "source_identity", return_value="a" * 64), patch.object(ci, "verify_hosted_context", return_value="c" * 40), patch.object(ci, "verify_hosted_tools", side_effect=ci.CIError(canary)), patch("sys.stderr", new_callable=io.StringIO) as errors:
+                result = ci.main(["--hosted", "--report", str(report)])
+            self.assertEqual(result, 1)
+            self.assertEqual(errors.getvalue(), "CI_VALIDATION_BLOCKED gate=tool-identities; raw tool diagnostics withheld.\n")
+            self.assertFalse(report.exists())
+            self.assertNotIn(canary, errors.getvalue())
+
+    def test_hosted_tools_select_private_buildx_without_changing_user_config(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tools, user_config = root / "tools", root / "user-docker"
+            user_config.mkdir(); config = user_config / "config.json"
+            config.write_text('{"credsStore":"preserve"}', encoding="utf-8")
+            selected: list[str] = []
+            def blocked(*arguments: object, **options: object) -> dict[str, object]:
+                selected.append(os.environ["DOCKER_CONFIG"])
+                raise ci.CIError("CI_HOSTED_CONTEXT_INVALID")
+            with patch.dict(os.environ, {"WM_CI_TOOLS": str(tools), "DOCKER_CONFIG": str(user_config)}), patch.object(ci, "run_validation", side_effect=blocked), patch("sys.stderr", new_callable=io.StringIO):
+                self.assertEqual(ci.main(["--hosted", "--report", str(root / "report.json")]), 1)
+            self.assertEqual(selected, [str(tools / "buildx")])
+            self.assertEqual(config.read_text(encoding="utf-8"), '{"credsStore":"preserve"}')
+
     def test_generated_complete_run_passes_and_skipped_tests_block_before_builds(self) -> None:
         workflow = ci.load_workflow(ROOT / ".github/workflows/validate.yml")
         for skipped in (False, True):
@@ -302,9 +336,33 @@ class ToolInstallationTests(unittest.TestCase):
             installer.verify_archive(path, hashlib.sha256(b"wrong").hexdigest())
 
     def test_only_fixed_https_tools_are_accepted(self) -> None:
-        self.assertEqual(set(installer.TOOLS), {"node", "helm", "gitleaks"})
+        self.assertEqual(set(installer.TOOLS), {"node", "helm", "gitleaks", "buildx"})
         for tool in installer.TOOLS.values():
             self.assertRegex(tool.sha256, r"^[0-9a-f]{64}$"); self.assertTrue(tool.url.startswith("https://")); self.assertNotIn("latest", tool.url)
+
+    def test_private_buildx_binary_requires_checksum_before_execution(self) -> None:
+        binary = b"verified binary fixture"
+        for failure in ("none", "checksum", "version"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                target = Path(directory).resolve() / "tools"
+                tool = installer.Tool("0.39.0", "https://github.com/docker/buildx/releases/download/v0.39.0/buildx-v0.39.0.linux-amd64", hashlib.sha256(binary).hexdigest(), "cli-plugins/docker-buildx", archive=False)
+                response = io.BytesIO(b"corrupt" if failure == "checksum" else binary)
+                output = subprocess.CompletedProcess([], 0, "github.com/docker/buildx v" + ("0.39.1" if failure == "version" else "0.39.0") + " abc123\n", "")
+                with patch.object(installer.platform, "system", return_value="Linux"), patch.object(installer.platform, "machine", return_value="x86_64"), patch.object(installer.sys, "version_info", (3, 12, 3)), patch.object(installer, "TOOLS", {"buildx": tool}), patch.object(installer.urllib.request, "urlopen", return_value=response), patch.object(installer.subprocess, "run", return_value=output) as execute:
+                    if failure == "checksum":
+                        with self.assertRaises(installer.ToolError): installer.install_tools(target)
+                        execute.assert_not_called()
+                        self.assertFalse((target / "buildx/cli-plugins/docker-buildx").exists())
+                    elif failure == "version":
+                        with self.assertRaises(installer.ToolError): installer.install_tools(target)
+                        execute.assert_called_once()
+                    else:
+                        installer.install_tools(target)
+                        plugin = target / "buildx/cli-plugins/docker-buildx"
+                        self.assertEqual(plugin.read_bytes(), binary)
+                        self.assertEqual(plugin.stat().st_mode & 0o777, 0o700)
+                        self.assertEqual(execute.call_args.args[0], [str(plugin), "version"])
+                self.assertFalse((target / "buildx.archive").exists())
 
     def test_internal_npm_style_symlinks_can_extract(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

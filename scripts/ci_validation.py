@@ -31,6 +31,12 @@ SECURITY_COUNT_KEYS = {"packages", "licensesAllowed", "licensesReviewed", "licen
 class CIError(Exception):
     """Fixed reason codes are the only public tool-failure diagnostics."""
 
+class GateError(CIError):
+    """Expose only an allowlisted gate name, never an underlying exception."""
+    def __init__(self, gate: str) -> None:
+        self.gate = gate if gate in REQUIRED_GATES else "validation"
+        super().__init__("CI_GATE_BLOCKED")
+
 class SafeArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
         raise CIError("CI_ARGUMENTS_INVALID")
@@ -274,7 +280,11 @@ def _test_count(path: Path) -> int:
 def run_validation(root: Path, private: Path, *, run_id: str, hosted: bool) -> dict[str, object]:
     original = source_identity(root); gates: list[dict[str, str]] = []
     def gate(name: str, operation: Callable[[], object]) -> None:
-        operation(); gates.append({"name": name, "status": "passed"})
+        try:
+            operation()
+        except (CIError, OSError, ValueError, TypeError):
+            raise GateError(name) from None
+        gates.append({"name": name, "status": "passed"})
     if not hosted: raise CIError("CI_HOSTED_IDENTITY_REQUIRED")
     commit = verify_hosted_context(root)
     gate("tool-identities", lambda: verify_hosted_tools(root))
@@ -323,11 +333,15 @@ def main(arguments: Sequence[str]) -> int:
         if os.environ.get("WM_CI_TOOLS"):
             tools = Path(os.environ["WM_CI_TOOLS"])
             os.environ["PATH"] = os.pathsep.join((str(tools / "node/node-v24.16.0-linux-x64/bin"), str(tools / "helm/linux-amd64"), str(tools / "gitleaks"), os.environ.get("PATH", "")))
+            # Docker searches this private cli-plugins directory before system plugins.
+            os.environ["DOCKER_CONFIG"] = str(tools / "buildx")
         run_id = os.environ.get("GITHUB_RUN_ID", "local") + "-" + os.environ.get("GITHUB_RUN_ATTEMPT", uuid.uuid4().hex)
         os.umask(0o077)
         with tempfile.TemporaryDirectory(prefix="wm-ci-private-") as directory:
             report = run_validation(ROOT, Path(directory), run_id=run_id, hosted=bool(options.hosted))
         write_report(Path(options.report).absolute(), report)
+    except GateError as error:
+        sys.stderr.write("CI_VALIDATION_BLOCKED gate=" + error.gate + "; raw tool diagnostics withheld.\n"); return 1
     except (CIError, OSError, ValueError, TypeError):
         sys.stderr.write("CI_VALIDATION_BLOCKED; raw tool diagnostics withheld.\n"); return 1
     sys.stdout.write("All required CI validation gates passed.\n"); return 0

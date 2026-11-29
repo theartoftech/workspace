@@ -27,12 +27,14 @@ class Tool:
     url: str
     sha256: str
     binary: str
+    archive: bool = True
 
 # Primary release/checksum sources: documentation/ci-validation.md.
 TOOLS: dict[str, Tool] = {
     "node": Tool("24.16.0", "https://nodejs.org/dist/v24.16.0/node-v24.16.0-linux-x64.tar.xz", "d804845d34eddc21dc1092b519d643ef40b1f58ec5dec5c22b1f4bd8fabde6c9", "node-v24.16.0-linux-x64/bin/node"),
     "helm": Tool("4.3.2", "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz", "d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983", "linux-amd64/helm"),
     "gitleaks": Tool("8.30.1", "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz", "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb", "gitleaks"),
+    "buildx": Tool("0.39.0", "https://github.com/docker/buildx/releases/download/v0.39.0/buildx-v0.39.0.linux-amd64", "5fb31a097304fbf6dd4038649a0decf32c2b9510e4047acd7d68b9d700c46194", "cli-plugins/docker-buildx", archive=False),
 }
 
 def verify_archive(path: Path, expected: str) -> None:
@@ -96,9 +98,14 @@ def install_tools(directory: Path) -> None:
                         raise ToolError("CI_TOOL_DOWNLOAD_TOO_LARGE")
                     output.write(chunk)
             verify_archive(archive, tool.sha256)
-            extract_archive(archive, directory / name)
             executable = directory / name / tool.binary
-            argument = "version" if name in ("helm", "gitleaks") else "--version"
+            if tool.archive:
+                extract_archive(archive, directory / name)
+            else:
+                executable.parent.mkdir(mode=0o700, parents=True, exist_ok=False)
+                archive.replace(executable)
+                executable.chmod(0o700)
+            argument = "version" if name in ("helm", "gitleaks", "buildx") else "--version"
             result = subprocess.run([str(executable), argument], check=False, capture_output=True, stdin=subprocess.DEVNULL, text=True, timeout=15)
             if result.returncode != 0 or not re.search(r"(?<![0-9.])v?" + re.escape(tool.version) + r"(?![0-9.])", result.stdout):
                 raise ToolError("CI_TOOL_IDENTITY_MISMATCH")
