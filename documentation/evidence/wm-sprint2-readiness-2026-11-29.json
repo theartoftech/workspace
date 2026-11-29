@@ -1,0 +1,439 @@
+{
+  "baselineCommit": "427732c414320be8b8719dc94b2ffbef70e7ea6d",
+  "boundaries": {
+    "GitIndexOrRefsWritten": false,
+    "JiraStateChanged": false,
+    "branchProtectionChanged": false,
+    "committed": false,
+    "labDeploymentChanged": false,
+    "localDockerVerificationAuthorized": true,
+    "productSourceChanged": false,
+    "pullRequestCreated": false,
+    "pushed": false,
+    "sharedDockerPrune": false,
+    "userManagedDockerStorageMove": true,
+    "workflowDispatched": false
+  },
+  "date": "2026-11-29",
+  "freshSecurity": {
+    "actualToolVersions": {
+      "gitleaks": "8.30.1",
+      "node": "v24.15.0",
+      "npm": "11.12.1"
+    },
+    "artifact": "artifacts/wm-sprint2-security-verified-2026-11-29.json",
+    "attempts": [
+      {
+        "artifact": "artifacts/wm-sprint2-security-blocked-sandbox-2026-11-29.json",
+        "execution": "restricted sandbox",
+        "rawErrorNotRetained": true,
+        "reason": "audit-malformed",
+        "status": "blocked",
+        "vulnerabilityCountsInterpretable": false
+      },
+      {
+        "execution": "approved require_escalated public npm registry access; identical script, source, lock and policies",
+        "reasonCodes": [],
+        "status": "passed"
+      }
+    ],
+    "completedAt": "2026-11-29T15:26:25.952219+00:00",
+    "gate": {
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "highExcepted": 0,
+        "info": 0,
+        "licensesAllowed": 363,
+        "licensesBlocked": 0,
+        "licensesReviewRequired": 0,
+        "licensesReviewed": 1,
+        "low": 0,
+        "moderate": 7,
+        "packages": 364,
+        "secretFindings": 0
+      },
+      "gate": "security",
+      "lockSha256": "d741b884fe999fe037e36982b4fb7876ba78657a7110a5dc4d64571966fa14c4",
+      "reasons": [],
+      "schemaVersion": 1,
+      "sourceSha256": "8533b1a5c3e675f024e309551f014a21e30bf303163a960364ccd75b9c5987ad",
+      "status": "passed"
+    },
+    "generatedCanary": {
+      "cases": [
+        {
+          "exit": 0,
+          "findings": 0,
+          "seeded": false,
+          "zeroCanaryDisclosure": true
+        },
+        {
+          "exit": 1,
+          "findings": 1,
+          "seeded": true,
+          "zeroCanaryDisclosure": true
+        }
+      ],
+      "status": "passed",
+      "temporaryInputAndRawReportsDeleted": true,
+      "tool": "gitleaks",
+      "version": "8.30.1"
+    },
+    "sourceOrPolicyChanges": false
+  },
+  "freshVerification": {
+    "applicationTests": 219,
+    "bashSyntax": {
+      "files": 5,
+      "status": "passed"
+    },
+    "coverageThresholdsOrExclusionsChanged": false,
+    "date": "2026-11-29",
+    "guardedHelm": {
+      "canaryDisclosureCount": 0,
+      "deterministicRender": true,
+      "negativeStdoutEmpty": true,
+      "passed": true,
+      "renderExit": 0,
+      "renderSha256": "fb3a69fcc275ac14cb04ed39e2f373859354b83209883f935e177834a3401aba",
+      "renderedResourceCount": 8,
+      "retainedManifestFiles": 0,
+      "strictLintExit": 0,
+      "toolVersion": "v4.3.2+g8346aaa",
+      "unsafeImageRefused": true,
+      "unspecifiedInputsRefused": true,
+      "wrongNamespaceRefused": true
+    },
+    "pythonSeconds": 78.482,
+    "pythonTests": 186,
+    "qualityChecks": [
+      {
+        "completedAt": "2026-11-29T15:23:20.027436+00:00",
+        "exitCode": 0,
+        "kind": "lint",
+        "status": "passed"
+      },
+      {
+        "completedAt": "2026-11-29T15:23:24.222890+00:00",
+        "exitCode": 0,
+        "kind": "typecheck",
+        "status": "passed"
+      },
+      {
+        "completedAt": "2026-11-29T15:23:31.228186+00:00",
+        "exitCode": 0,
+        "kind": "build",
+        "status": "passed"
+      },
+      {
+        "completedAt": "2026-11-29T15:23:32.321474+00:00",
+        "exitCode": 0,
+        "kind": "build:server",
+        "status": "passed"
+      }
+    ],
+    "selectedPythonInputFilesUnchanged": true,
+    "serverCoveragePercent": {
+      "branches": 90.58,
+      "functions": 96.49,
+      "lines": 98.43,
+      "statements": 95.58
+    },
+    "serverTests": 164,
+    "strictPyright": {
+      "authoredFiles": [
+        "src/lab_observability/release_guard.py",
+        "src/lab_observability/ci_security.py",
+        "scripts/ci_validation.py",
+        "scripts/install_ci_tools.py",
+        "scripts/check_ci_security.py",
+        "tests/test_release_guard.py",
+        "tests/test_ci_validation.py",
+        "tests/test_ci_security.py",
+        "tests/test_evidence_source_provenance.py"
+      ],
+      "authoredScope": {
+        "errorCount": 0,
+        "filesAnalyzed": 9,
+        "informationCount": 0,
+        "timeInSec": 1.463,
+        "warningCount": 0
+      },
+      "fullProject": {
+        "errorCount": 1,
+        "filesAnalyzed": 24,
+        "informationCount": 0,
+        "timeInSec": 1.912,
+        "warningCount": 0
+      },
+      "preexistingDiagnostic": {
+        "baselineByteAndModeMatch": true,
+        "baselineGitBlob": "0ac38d84d593ec1bf6f7661712036af559d6a314",
+        "line": 512,
+        "message": "Regex match may be None before group access",
+        "path": "tests/test_lab_docker_stack.py",
+        "rule": "reportOptionalMemberAccess",
+        "sourceChanged": false
+      }
+    }
+  },
+  "limits": [
+    "Both local ARM64 disposable image builds and exact owned-resource cleanup passed; no application image was exported or pushed. Shared cache/layer absence is not claimed.",
+    "Authored Python scope: nine files, zero errors/warnings; full 24-file scope reports one pre-existing unchanged reportOptionalMemberAccess at tests/test_lab_docker_stack.py:512, baseline blob 0ac38d84d593ec1bf6f7661712036af559d6a314.",
+    "Local ARM64 Docker 29.9.3/Buildx 0.38.1 differs from pinned GitHub-hosted AMD64 tools.",
+    "Hosted PR/push/manual and attributed negative-gate proof remains unverified; no WM-29 acceptance.",
+    "Current npm/text-signature checks do not certify container OS CVEs, independent supporting Helm artifacts or native Helm/Secret/persistence/rollback runtime behavior.",
+    "Keep the November 28 readiness and November 26 initial record as historical snapshots."
+  ],
+  "localDockerReadiness": {
+    "T7FreeApproxGiB": 434,
+    "T7FreeBytesAfterVerification": 466134368256,
+    "hostFreeApproxGiB": 90,
+    "hostFreeBytesAfterVerification": 97551945728,
+    "minimumFreeBytes": 10737418240,
+    "privateFreeBytesAfterVerification": 97551945728,
+    "storageRelocation": {
+      "activeBackingObservation": {
+        "device": 16777243,
+        "inode": 315470,
+        "pid": 57417,
+        "process": "Apple Virtualization"
+      },
+      "completedAtEastern": "2026-11-29T10:15:49-05:00",
+      "durationSeconds": 986,
+      "engineRunningVerified": true,
+      "finalizedT7Backing": true,
+      "internalOriginalAbsent": true,
+      "menusReturned": true,
+      "performedBy": "User through Docker Desktop Settings",
+      "resumeActionByAssistant": true,
+      "settingsShowT7WithNoPendingAction": true
+    },
+    "tools": {
+      "architecture": "arm64",
+      "buildx": "0.38.1",
+      "dockerClientAndServer": "29.9.3"
+    },
+    "vmCapacityProbe": {
+      "finalAdmissionProbe": {
+        "availableBytes": 367507611648,
+        "context": "desktop-linux",
+        "exactContainerCleanupVerified": true,
+        "exactNewPinnedImageReferenceCleanupVerified": true,
+        "maximumAdmissionAgeSeconds": 300,
+        "nativeAdmissionAgeSeconds": 2,
+        "observedAt": 1795966549,
+        "platform": "linux/arm64",
+        "probeExecutableSha256": "81f11759f594012fca24f88d9861b0e3eb9cfe94046982639c987320a1d769b9",
+        "receipt": {
+          "file": "wm-sprint2-vm-probe-2026-11-29-c.json",
+          "sha256": "fda01f18e702890a4e5112da6fbf870c5e391d99ae882333eaab2b24f03e72e1"
+        },
+        "sharedCacheMayRemain": true,
+        "status": "passed"
+      },
+      "firstProbe": {
+        "exactNewPulledReferenceCleanupVerified": true,
+        "reason": "Optional Config.Volumes metadata field absent",
+        "status": "failed-before-container-create",
+        "temporaryHelperFix": "Test-first; 11 tests passed and strict Pyright had zero errors/warnings"
+      },
+      "sharedPrune": false,
+      "successfulProbe": {
+        "availableBytes": 367865286656,
+        "completedAtEastern": "2026-11-29T10:28:20-05:00",
+        "exactContainerCleanupVerified": true,
+        "exactNewPinnedImageReferenceCleanupVerified": true,
+        "freshnessNote": "Historical first successful probe; fresh probe C admitted the final native attempt.",
+        "status": "passed"
+      }
+    }
+  },
+  "nativeImageVerification": {
+    "attempted": true,
+    "builder": {
+      "builderName": "wm-ci-e46d5a605df84be3a310c91908e3da88",
+      "containerId": "2785c1cd9f474a5f2e2d1da01d62ed0876f15f5f95e9bc0b9c6f44c5485df47f",
+      "containerName": "buildx_buildkit_wm-ci-e46d5a605df84be3a310c91908e3da880",
+      "stateVolumeName": "buildx_buildkit_wm-ci-e46d5a605df84be3a310c91908e3da880_state",
+      "status": "observed"
+    },
+    "cleanup": {
+      "builderAbsent": true,
+      "containerPrefixAbsent": true,
+      "stateVolumePrefixAbsent": true,
+      "status": "verified"
+    },
+    "commands": [
+      {
+        "operation": "context-inspect",
+        "status": "passed"
+      },
+      {
+        "operation": "daemon-version",
+        "status": "passed"
+      },
+      {
+        "operation": "buildx-version",
+        "status": "passed"
+      },
+      {
+        "operation": "daemon-id",
+        "status": "passed"
+      },
+      {
+        "operation": "builder-list",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-container-list",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-volume-list",
+        "status": "passed"
+      },
+      {
+        "operation": "builder-create",
+        "status": "passed"
+      },
+      {
+        "operation": "builder-bootstrap",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-builder-inspect",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-container-inspect",
+        "status": "passed"
+      },
+      {
+        "operation": "portal-build",
+        "status": "passed"
+      },
+      {
+        "operation": "api-build",
+        "status": "passed"
+      },
+      {
+        "operation": "builder-list",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-builder-remove",
+        "status": "passed"
+      },
+      {
+        "operation": "builder-list",
+        "status": "passed"
+      },
+      {
+        "operation": "cleanup-daemon-id",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-container-list",
+        "status": "passed"
+      },
+      {
+        "operation": "owned-volume-list",
+        "status": "passed"
+      },
+      {
+        "operation": "cleanup-builder-list",
+        "status": "passed"
+      }
+    ],
+    "completedAt": 1795966690,
+    "durableManagedEvidence": {
+      "files": 13,
+      "index": "artifacts/native-verification-2026-11-29/index.json",
+      "sha256": "dd52bae2b14b93cdc9429b87d96048089cba2770d7c1450f37f9f147d46e9d3c",
+      "storage": "persistent Codex Security supplemental artifacts"
+    },
+    "durationSeconds": 139,
+    "finalReceipt": {
+      "file": "wm-sprint2-native-image-2026-11-29-b.json",
+      "sha256": "e110909a49a220b7a00ff669afd9e41314a2c5142679d4f7f3bb0594245a830e"
+    },
+    "firstAttempt": {
+      "builderBootstrapped": true,
+      "eventReceipt": "wm-sprint2-native-first-attempt-events-2026-11-29.json",
+      "exactBuilderCleanupVerified": true,
+      "exactContainerCleanupVerified": true,
+      "exactStateVolumeCleanupVerified": true,
+      "historicalCreateDestroyEventsCaptured": true,
+      "reason": "Extra temporary verifier used unsupported buildx inspect --format option",
+      "reviewedProductHelperChanged": false,
+      "sourceUnchanged": true,
+      "status": "failed-before-either-image-build",
+      "temporaryVerifierFix": "Test-first supported plain-inspect parser and accurate created-but-unobserved reporting; 25 runtime cases passed across temporary verifier/probe harnesses; strict checking of scripts and harnesses reported zero errors/warnings."
+    },
+    "hostedAcceptance": false,
+    "images": {
+      "deploy/inventory-api/Dockerfile": "passed",
+      "deploy/portal/Dockerfile": "passed"
+    },
+    "independentPostcheck": {
+      "exactBuilderAbsent": true,
+      "exactContainerAbsent": true,
+      "exactStateVolumeAbsent": true,
+      "mutations": false,
+      "noRevisionLabelledOutputImage": true,
+      "observedAt": 1795966878,
+      "receipt": {
+        "file": "wm-sprint2-native-postcheck-2026-11-29.json",
+        "sha256": "0e5e76be2ae3403dcc076de3f3f85c419779cd7fcc65b988da10d9f94f18fec9"
+      },
+      "sameResponsiveLocalDaemon": true,
+      "sharedCacheAbsenceClaimed": false,
+      "sourceUnchanged": true
+    },
+    "outputMode": "cacheonly; no application images exported or pushed",
+    "passed": true,
+    "reasons": [],
+    "source": {
+      "helperSha256": "6bb63b0cbc48447134e97fd19a4d2a0fb08427fdd34ea4acbc4f65d183962af6",
+      "sha256": "8533b1a5c3e675f024e309551f014a21e30bf303163a960364ccd75b9c5987ad",
+      "status": "unchanged"
+    },
+    "sourceHelper": "Unmodified reviewed build_images helper with exact local-context binding",
+    "sourceHelperSha256": "6bb63b0cbc48447134e97fd19a4d2a0fb08427fdd34ea4acbc4f65d183962af6",
+    "startedAt": 1795966551,
+    "status": "passed",
+    "temporaryVerifierExecutableSha256": "5a2b96aa56654d2692e50f2cb4971a9eb467ac969afb9d536302708c3d8b8d84"
+  },
+  "preserveUnstaged": [
+    "documentation/cloud-operations-work-plan.md",
+    "documentation/jira/workspace-monitor-jira-index.md",
+    "documentation/jira/workspace-monitor-sprints-2-and-3-2026-11-26.json",
+    "documentation/wm-sprint-2-starter-prompt.md",
+    "documentation/wm-sprints-2-and-3-plan.md"
+  ],
+  "publicationReadiness": {
+    "executionApprovalGranted": false,
+    "hostedAcceptanceComplete": false,
+    "liveRemoteRefsChecked": false,
+    "publicationAuthorized": false,
+    "readinessMeaning": "Local candidate ready to request the exact conditional execution set A; no execution authorization, publication or complete hosted CI acceptance.",
+    "ready": true,
+    "readyForApproval": true,
+    "reasons": []
+  },
+  "schemaVersion": 1,
+  "sourceIdentity": {
+    "basis": "verified baseline Git blobs plus current task-owned candidate bytes/modes, original read-only inventory",
+    "directOriginalFullRead": {
+      "status": "unavailable due cloud-evicted input; not counted as passed"
+    },
+    "lockSha256": "d741b884fe999fe037e36982b4fb7876ba78657a7110a5dc4d64571966fa14c4",
+    "sourceBeforeAfterMatch": true,
+    "sourceFilesVerifiedUnchanged": 152,
+    "sourceSha256": "8533b1a5c3e675f024e309551f014a21e30bf303163a960364ccd75b9c5987ad",
+    "verificationRoot": "byte/mode-verified hydrated candidate copy"
+  },
+  "status": "local-ready-for-execution-approval"
+}

@@ -1,0 +1,426 @@
+{
+  "actualSecurityResult": {
+    "counts": {
+      "critical": 2,
+      "high": 4,
+      "highExcepted": 0,
+      "info": 0,
+      "licensesAllowed": 407,
+      "licensesBlocked": 0,
+      "licensesReviewRequired": 1,
+      "licensesReviewed": 0,
+      "low": 0,
+      "moderate": 11,
+      "packages": 408,
+      "secretFindings": 10
+    },
+    "gate": "security",
+    "lockSha256": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e",
+    "reasons": [
+      "license-review-required",
+      "secret-policy-blocked",
+      "vulnerability-policy-blocked"
+    ],
+    "schemaVersion": 1,
+    "sourceSha256": "858ec31c7af1f3a85766af7852691322b0b5ef79a88e41a372a25153b7470f21",
+    "status": "blocked"
+  },
+  "baseCommit": "427732c414320be8b8719dc94b2ffbef70e7ea6d",
+  "baseline": {
+    "applicationTests": 219,
+    "browserBuild": "passed",
+    "lint": "passed",
+    "lockedInstall": "npm ci --ignore-scripts --offline using existing task cache; passed",
+    "pythonEnvironment": "Verified checkout revision supplied explicitly to the git-free source copy; Helm and declared js-yaml paths provided. Existing loopback API test required sandbox elevation.",
+    "pythonTests": 117,
+    "serverBuild": "passed",
+    "serverCoveragePercent": {
+      "branches": 91.02,
+      "functions": 96.84,
+      "lines": 98.75,
+      "statements": 98.75
+    },
+    "serverTests": 164,
+    "typecheck": "passed"
+  },
+  "blockingDependencyGroups": [
+    {
+      "dependency": "brace-expansion",
+      "directAdvisoryIds": [
+        1240100,
+        1240101,
+        1240103,
+        1240104,
+        1240105,
+        1240107,
+        1240108,
+        1240109,
+        1240111
+      ],
+      "severity": "high",
+      "versions": [
+        "1.1.18",
+        "2.1.4",
+        "5.0.9"
+      ]
+    },
+    {
+      "dependency": "js-yaml",
+      "directAdvisoryIds": [
+        1193727
+      ],
+      "severity": "high",
+      "versions": [
+        "4.3.1"
+      ]
+    },
+    {
+      "dependency": "source-map-js",
+      "directAdvisoryIds": [
+        1241209
+      ],
+      "severity": "high",
+      "versions": [
+        "1.2.1"
+      ]
+    },
+    {
+      "dependency": "tinypool",
+      "directAdvisoryIds": [
+        1241260,
+        1241261
+      ],
+      "severity": "critical",
+      "versions": [
+        "1.1.1"
+      ]
+    },
+    {
+      "dependency": "vite",
+      "directAdvisoryIds": [
+        1242623,
+        1242652,
+        1242659,
+        1242725,
+        1242731
+      ],
+      "severity": "high",
+      "versions": [
+        "7.3.6"
+      ]
+    },
+    {
+      "dependency": "vitest",
+      "directAdvisoryIds": [
+        1193683
+      ],
+      "severity": "critical",
+      "versions": [
+        "3.2.7"
+      ]
+    }
+  ],
+  "branch": "main",
+  "date": "2026-11-26",
+  "finalVerification": {
+    "applicationTests": 219,
+    "bashSyntax": "passed",
+    "browserBuild": "passed",
+    "coverageThresholdsAndExclusionsChanged": false,
+    "focused": {
+      "releaseGuard": 16,
+      "securityPolicy": 24,
+      "workflowPolicy": 25
+    },
+    "gitDiffCheck": "passed",
+    "guardedHelmSchemaLintRenderPolicy": "passed as part of full Python suite; Helm 4.3.2",
+    "lint": "passed",
+    "newImplementationWhitespace": "passed",
+    "pythonSeconds": 103.307,
+    "pythonTests": 182,
+    "serverBuild": "passed",
+    "serverCoveragePercent": {
+      "branches": 91.02,
+      "functions": 96.84,
+      "lines": 98.75,
+      "statements": 98.75
+    },
+    "serverTests": 164,
+    "strictPyrightErrors": 0,
+    "strictPyrightWarnings": 0,
+    "typecheck": "passed"
+  },
+  "gitHeadAndRemoteMainVerifiedAtStart": true,
+  "imageValidation": {
+    "currentAdmission": {
+      "dockerCalls": 0,
+      "freeBytes": 3426353152,
+      "reason": "CI_IMAGE_CAPACITY_UNAVAILABLE",
+      "scope": "actual local disk admission",
+      "status": "refused"
+    },
+    "finalHelper": "Dedicated digest-pinned cache-only builder with exact cleanup and 10 GiB preflight; simulated positive/negative tests passed, native positive run unavailable.",
+    "interruptedAttempt": "An earlier helper completed a portal image build and was interrupted during the API build after host disk exhaustion. Its cleanup was also interrupted. Later bounded Docker read queries timed out; retained image/cache state cannot be certified absent. No shared prune, volume deletion or daemon restart was performed.",
+    "interruptedValidationRevisionLabel": "40c7f68d2615d0640c7b2eb3d0a01e769b7c7ff6e1ee169e22b718b91e9d0266",
+    "localTools": {
+      "buildx": "0.30.1-desktop.1",
+      "context": "desktop-linux",
+      "dockerClientAndServer": "29.1.3"
+    },
+    "status": "blocked"
+  },
+  "jira": {
+    "board": 2,
+    "observedIssueState": "To Do",
+    "observedSprintState": "future",
+    "remoteMutations": 0,
+    "reusedSubtasks": [
+      "WM-76",
+      "WM-77",
+      "WM-86",
+      "WM-87",
+      "WM-88",
+      "WM-89"
+    ],
+    "site": "cpqstudio.atlassian.net",
+    "sprint": 79,
+    "stories": [
+      "WM-22",
+      "WM-27",
+      "WM-28"
+    ]
+  },
+  "limitations": [
+    "Hosted PR/push/manual positive and negative execution evidence is absent; workflow authoring is not CI completion.",
+    "Native target/Secret protection, runtime deployment, persistence survival and rollback remain unverified.",
+    "Actual vulnerability/license/signature gates remain blocked; no human approval or exception was invented.",
+    "npm audit covers locked npm production/development/optional/peer dependencies, not container OS CVEs or independently managed supporting Helm artifacts.",
+    "Docker cleanup from interrupted local build remains unverified; no further builds attempted below minimum capacity."
+  ],
+  "localImplementation": {
+    "WM-22": "metadata-only guard and fake dispatch implemented; native collection/install/upgrade unverified",
+    "WM-27": "workflow and required evidence policy implemented; hosted execution unverified",
+    "WM-28": "fail-closed gates implemented; real policy results blocked"
+  },
+  "realScannerCanaryVerification": {
+    "cases": [
+      {
+        "exit": 0,
+        "findings": 0,
+        "seeded": false,
+        "zeroCanaryDisclosure": true
+      },
+      {
+        "exit": 1,
+        "findings": 1,
+        "seeded": true,
+        "zeroCanaryDisclosure": true
+      }
+    ],
+    "scope": "generated signature canary and clean fixture",
+    "status": "passed",
+    "tool": "gitleaks",
+    "version": "8.30.1"
+  },
+  "remoteActionsPerformed": {
+    "branchCreation": false,
+    "branchProtection": false,
+    "commit": false,
+    "jiraTransitions": false,
+    "labDeploymentOrProvisioning": false,
+    "pullRequest": false,
+    "push": false,
+    "sprintActivation": false,
+    "workflowDispatch": false
+  },
+  "reviewReadiness": "Local source patch and sanitized evidence ready for code review; security/image/hosted acceptance remain open.",
+  "schemaVersion": 1,
+  "scope": "WM Sprint 2 local implementation and verification; not hosted or native deployment acceptance",
+  "signatureFindingInterpretation": "Ten generic-api-key matches in existing historical evidence JSON require review. Matched values were withheld; these are signature matches, not confirmed credential disclosures. No allowlist or historical evidence rewrite was introduced.",
+  "signatureLocationsOnly": [
+    {
+      "file": "documentation/evidence/wm-sprint1-wm19-local-2026-11-25.json",
+      "line": 73,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/wm-sprint1-final-2026-11-25.json",
+      "line": 138,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 178,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 179,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 181,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 194,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 195,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 198,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 209,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "documentation/evidence/gatus-no-response-fix-2026-11-25.json",
+      "line": 212,
+      "rule": "generic-api-key"
+    }
+  ],
+  "sourceIdentity": {
+    "allDeliveredImplementationBytesAndModesVerified": true,
+    "applicationFilesMatchedToGitBlobs": 70,
+    "implementationFiles": [
+      {
+        "bytes": 1399,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": ".github/workflows/validate.yml",
+        "sha256": "f962cd4141d0dfc6ce2ae1f386bb997943b12c579c185a8e4547384de863655b"
+      },
+      {
+        "bytes": 22535,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "scripts/ci_validation.py",
+        "sha256": "6bb63b0cbc48447134e97fd19a4d2a0fb08427fdd34ea4acbc4f65d183962af6"
+      },
+      {
+        "bytes": 5712,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "scripts/install_ci_tools.py",
+        "sha256": "88d1621a215b753ab8fa84a043f345221403a24128478f2798c1fd2751666978"
+      },
+      {
+        "bytes": 2927,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "scripts/check_ci_security.py",
+        "sha256": "59435785a2a0b78b75ef430d6c362cc53ad6d2c15f87ffa1fc3e1f72cd5a07d2"
+      },
+      {
+        "bytes": 14292,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "src/lab_observability/release_guard.py",
+        "sha256": "257e9a3fea1b56c55c979259a222a0fb7f11391a1522346120b8a591da3233a7"
+      },
+      {
+        "bytes": 24982,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "src/lab_observability/ci_security.py",
+        "sha256": "457a93fbfa5ee25be90c63ad23a3ee3655b9c570f37d93500cc64ed0934d36f9"
+      },
+      {
+        "bytes": 14125,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "tests/test_release_guard.py",
+        "sha256": "73972aa38b4896b15144912c573ae299336272c775e5bf1f911d44387d9782f7"
+      },
+      {
+        "bytes": 25256,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "tests/test_ci_validation.py",
+        "sha256": "70b62cae970d44d4e513533f1b2b2b0f69d5a8bd1ce4cb6da002b74f553f6a2b"
+      },
+      {
+        "bytes": 27814,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "tests/test_ci_security.py",
+        "sha256": "f9198b06874ec8b76905e24036651ddb2b5da523cc667f83aea2ddbbc09a8cd1"
+      },
+      {
+        "bytes": 73,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "security/ci-policy.json",
+        "sha256": "c28517d9904978b2935cf201dcd308140f6d91366215e16e9a66111888e928b4"
+      },
+      {
+        "bytes": 78,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "security/gitleaks.toml",
+        "sha256": "02ba584e51ae0f28f0c2441750a457a755fa45c2f4b96dff9b1342fac92b66c7"
+      },
+      {
+        "bytes": 4545,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "documentation/release-target-guards.md",
+        "sha256": "4fae40ed32a6689a41f508029abafa4c60259412e093b690b1afe95838fc280b"
+      },
+      {
+        "bytes": 7223,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "documentation/ci-validation.md",
+        "sha256": "c90ff8e529c23be76387c412ffc40728cf63d4fd3b911b9dd8cffd8ae669ca91"
+      },
+      {
+        "bytes": 5682,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "documentation/ci-security.md",
+        "sha256": "b6d78b618f09017cb866de223acf16367a069a4a0e181bed2dd8c6f4fb6ad78c"
+      },
+      {
+        "bytes": 36551,
+        "deliveredByteMatch": true,
+        "mode": "0o644",
+        "path": "documentation/cloud-operations-threat-model.md",
+        "sha256": "d0f9d596e086f1ba4f2de7cc0109046f5de88657f56aa54de6fbd3c24e2fb002"
+      }
+    ],
+    "initialUserFilesAllByteMatched": true,
+    "initialUserFilesChecked": 6,
+    "lockSha256": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e",
+    "modeMismatches": 0,
+    "recoveredCommitArchiveFilesMatchedToGitBlobs": 201,
+    "testedSourceSha256": "858ec31c7af1f3a85766af7852691322b0b5ef79a88e41a372a25153b7470f21",
+    "trackedExecutableModesChecked": 201,
+    "workaround": "Cloud-evicted source/dependencies were verified in a hydrated temporary copy; original user files were preserved. Current modified/untracked planning text matched original hashes. No branch or checkout was created."
+  },
+  "testDrivenDevelopment": {
+    "evidence": "Initial module-absence RED runs plus behavior-specific RED-to-GREEN regressions were observed; raw logs remain outside repository artifacts.",
+    "redBeforeProduction": true,
+    "representativeFailureCases": [
+      "wrong, ambiguous, stale and drifting targets or Secret metadata with zero fake mutation",
+      "forged plans, replay, malformed identities and bounded-error handling",
+      "unapproved workflow permissions, triggers, runners, uploads or mutable identities",
+      "missing, skipped, stale, malformed, duplicate, cancelled or partial evidence",
+      "all four coverage metrics below threshold",
+      "scanner nonzero/unavailable results, license review/High exception restrictions",
+      "direct advisory downgrade, cycles and actual npm indirect-advisory compatibility",
+      "canary suppression and stale-success report invalidation",
+      "builder partial creation/failure/cleanup and low-disk refusal"
+    ]
+  }
+}
