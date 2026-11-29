@@ -21,7 +21,7 @@ from typing import cast
 
 from lab_observability import ci_security as security
 
-CASE_ID = 'high'
+CASE_ID = 'license-block'
 CASES = frozenset({"critical", "high", "license-block", "license-review", "audit-unavailable", "audit-malformed", "audit-incomplete", "audit-unclassified", "secret"})
 INJECTED_AUDIT_CASES = frozenset({"critical", "high", "audit-unavailable", "audit-malformed", "audit-incomplete", "audit-unclassified"})
 EXPECTED_REASONS = {
