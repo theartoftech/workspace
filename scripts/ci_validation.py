@@ -300,7 +300,7 @@ def run_validation(root: Path, private: Path, *, run_id: str, hosted: bool) -> d
     gate("locked-install", lambda: run_command(("npm", "ci", "--ignore-scripts"), cwd=root))
     gate("workflow-policy", lambda: validate_workflow(load_workflow(root / ".github/workflows/validate.yml")))
     app_report, server_report = private / "application.json", private / "server.json"
-    gate("application-tests", lambda: run_command(("npm", "test", "--", "--maxWorkers=2", "--reporter=json", "--outputFile=" + str(app_report)), cwd=root))
+    gate("application-tests", lambda: run_command(("npm", "test", "--", "--maxWorkers=2", "--reporter=json"), cwd=root))
     application_count = _test_count(app_report)
     gate("server-coverage", lambda: run_command(("npm", "run", "test:server:coverage", "--", "--maxWorkers=2", "--reporter=json", "--outputFile=" + str(server_report), "--coverage.reportsDirectory=" + str(private / "coverage")), cwd=root))
     server_count = _test_count(server_report)
