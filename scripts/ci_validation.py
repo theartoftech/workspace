@@ -70,14 +70,12 @@ def _sha(value: object) -> str:
 
 def _protected_source(path: Path) -> bool:
     name = path.name.lower()
-    if name == ".gitkeep":
-        return False
     if name.startswith(".env") and not name.endswith((".example", ".sample")):
         return True
     if name.endswith((".sqlite", ".sqlite-wal", ".sqlite-shm", ".db", ".db-wal", ".db-shm", ".key", ".pem", ".p12", ".pfx", ".tsbuildinfo", ".pyc")):
         return True
-    parts = set(path.parts)
-    if parts & {"node_modules", "dist", "dist-server", "coverage", "__pycache__", "runtime", "secrets"}:
+    parts = {part.lower() for part in path.parts}
+    if parts & {"node_modules", "dist", "dist-server", "coverage", "__pycache__", "runtime", "secrets", "runtime-secrets", ".git"}:
         return True
     return "data" in parts and path.parts[:3] != ("web", "src", "data")
 
@@ -91,9 +89,10 @@ def source_files(root: Path) -> tuple[Path, ...]:
         if path.is_absolute() or ".." in path.parts:
             raise CIError("CI_SOURCE_INVALID")
         if _protected_source(path):
-            if relative in tracked:
+            if relative not in tracked:
+                continue
+            if path.name != ".gitkeep":
                 raise CIError("CI_PROTECTED_TRACKED_INPUT")
-            continue
         if len(path.parts) > 1 and path.parts[0] not in SOURCE_DIRECTORIES:
             continue
         if len(path.parts) == 1 and not (path.suffix in (".json", ".ts", ".js", ".toml", ".html") or path.name in (".dockerignore", ".gitignore")):
