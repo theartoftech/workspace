@@ -66,23 +66,78 @@
   },
   "render_sha256": "fb3a69fcc275ac14cb04ed39e2f373859354b83209883f935e177834a3401aba",
   "source_manifest_sha256": "5ab4bc0dd942bb4f901643252b82a80502db66bd7cb2504eb4a1a6fd74530e01",
-  "source_sha256": {
-    "deploy/helm/workspace-monitor/Chart.yaml": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496",
-    "deploy/helm/workspace-monitor/README.md": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081",
-    "deploy/helm/workspace-monitor/templates/_helpers.tpl": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e",
-    "deploy/helm/workspace-monitor/templates/api.yaml": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab",
-    "deploy/helm/workspace-monitor/templates/persistence.yaml": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf",
-    "deploy/helm/workspace-monitor/templates/portal-config.yaml": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e",
-    "deploy/helm/workspace-monitor/templates/portal.yaml": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b",
-    "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5",
-    "deploy/helm/workspace-monitor/templates/services.yaml": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168",
-    "deploy/helm/workspace-monitor/values-local.yaml": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e",
-    "deploy/helm/workspace-monitor/values.schema.json": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe",
-    "deploy/helm/workspace-monitor/values.yaml": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43",
-    "scripts/check_application_helm.py": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a",
-    "tests/test_application_helm.py": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33",
-    "package.json": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d",
-    "package-lock.json": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e"
+  "source_sha256": [
+    {
+      "path": "deploy/helm/workspace-monitor/Chart.yaml",
+      "sha256": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/README.md",
+      "sha256": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/_helpers.tpl",
+      "sha256": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/api.yaml",
+      "sha256": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/persistence.yaml",
+      "sha256": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/portal-config.yaml",
+      "sha256": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/portal.yaml",
+      "sha256": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml",
+      "sha256": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/services.yaml",
+      "sha256": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values-local.yaml",
+      "sha256": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values.schema.json",
+      "sha256": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values.yaml",
+      "sha256": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43"
+    },
+    {
+      "path": "scripts/check_application_helm.py",
+      "sha256": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a"
+    },
+    {
+      "path": "tests/test_application_helm.py",
+      "sha256": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33"
+    },
+    {
+      "path": "package.json",
+      "sha256": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e"
+    }
+  ],
+  "source_sha256_format": {
+    "version": 1,
+    "encoding": "path-sha256-records",
+    "entries": 16,
+    "original_map_canonical_sha256": "5ab4bc0dd942bb4f901643252b82a80502db66bd7cb2504eb4a1a6fd74530e01",
+    "source_manifest_sha256_semantics": "original-run-manifest"
   },
   "limitations": [
     "Synthetic digest-shaped overlay inputs are not built or published application images",

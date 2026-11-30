@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "licenseReviews": [
+    {
+      "dependency": "axe-core",
+      "version": "4.13.0",
+      "usage": "Unmodified upstream development dependency used solely by the local/CI application accessibility test. Current Vite production module graph and installed API production dependency closure exclude axe; upstream MPL and MIT/ISC notices are retained. No axe source modifications, vendoring, runtime imports or publication of development trees/validation images. Re-review for any version, use or distribution change.",
+      "conclusion": "approved",
+      "reviewer": "Jeff Haynes",
+      "date": "2026-11-26"
+    }
+  ],
+  "highExceptions": []
+}

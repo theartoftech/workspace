@@ -1,0 +1,43 @@
+name: Workspace validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wm-validation-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Required validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out tested source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Install verified validation tools
+        run: python3 scripts/install_ci_tools.py --directory "$RUNNER_TEMP/wm-ci-tools"
+      - name: Run every required validation gate
+        env:
+          WM_CI_TOOLS: ${{ runner.temp }}/wm-ci-tools
+        run: python3 scripts/ci_validation.py --hosted --report "$RUNNER_TEMP/wm-ci-public/validation.json"
+      - name: Retain approved sanitized evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm-ci-public/validation.json
+          retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: false

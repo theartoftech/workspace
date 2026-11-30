@@ -131,40 +131,149 @@
     "No deployment, cloud/Cloudflare change, credentials, real-data copy, backup/restore or destructive cleanup occurred"
   ],
   "source_manifest_sha256": "cc9df5ce692f855738dd6204e6b5abf26091d688d0d19bb82d7787e814467315",
-  "source_sha256": {
-    "deploy/helm/workspace-monitor/Chart.yaml": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496",
-    "deploy/helm/workspace-monitor/README.md": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081",
-    "deploy/helm/workspace-monitor/templates/_helpers.tpl": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e",
-    "deploy/helm/workspace-monitor/templates/api.yaml": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab",
-    "deploy/helm/workspace-monitor/templates/persistence.yaml": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf",
-    "deploy/helm/workspace-monitor/templates/portal-config.yaml": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e",
-    "deploy/helm/workspace-monitor/templates/portal.yaml": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b",
-    "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5",
-    "deploy/helm/workspace-monitor/templates/services.yaml": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168",
-    "deploy/helm/workspace-monitor/values-local.yaml": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e",
-    "deploy/helm/workspace-monitor/values.schema.json": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe",
-    "deploy/helm/workspace-monitor/values.yaml": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43",
-    "deployment/ENVIRONMENTS.md": "064e0b7f4cc15cb523c98faa21eaafc74b3b893f5046504fdcc6e11d8df784ee",
-    "deployment/PORTAL_ROLLBACK.md": "8ff9c4b4b03723baaca0fd083eae285e0b3b2dc311b6daeecf84e4e1fb0bac25",
-    "deployment/scripts/check-lab-evidence.py": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71",
-    "deployment/scripts/deploy-lab-docker.sh": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246",
-    "documentation/evidence/wm-sprint1-baseline-2026-11-25.json": "9aa129879b89ea4aefa7b24f9d97817e5a939842482a645f4acd4ce832f376c4",
-    "documentation/evidence/wm-sprint1-final-application-2026-11-25.json": "e5a63077d8ffe920151d4bce0a0a0aabde2c4bc664208cd74461dc55ecdb998a",
-    "documentation/evidence/wm-sprint1-wm13-local-2026-11-25.json": "6e129b65b9ad61a131bfbf411d4d79db4fd645fdcfdbef81364a526529db6771",
-    "documentation/evidence/wm-sprint1-wm14-local-2026-11-25.json": "9492e16fe2cd28a14030e78b99a78270e6a7d57f057c03de93461596910a3660",
-    "documentation/evidence/wm-sprint1-wm19-local-2026-11-25.json": "4d9a7723bec7a1fe8e40f539d6281652364adfa182e2b0d3ebdea879b3cb6292",
-    "documentation/validation-provisioning-plan.md": "89c876e7b13c9367b24f7da02d36251c6dbf12fd13aa8e8dcaa5767ce249af47",
-    "documentation/wm-sprint-1-implementation.md": "a5c667a60bfafa2acf36a8bd1692053eed02ace92937bd4ac0519f7a7cb92fb0",
-    "package-lock.json": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e",
-    "package.json": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d",
-    "scripts/check_application_helm.py": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a",
-    "scripts/plan-validation-environment.py": "9f43d01ac8fa4b07094e8922ff79d636b87a0a1ee3c9536554db58752a368634",
-    "src/lab_observability/validation_planner.py": "9434f817a9ed8e76a4eba46e45d3238ebd9979c5bbf92070c1dc13c2029bd269",
-    "tests/fixtures/validation-environment-example.json": "645f3fb02df167a40cec7b3f33c2575c632818bd05ef8b00d06881c2fd67bc0a",
-    "tests/test_application_helm.py": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33",
-    "tests/test_lab_compose_coexistence.py": "5cec220d900c9dde757d60afc0d5b7b1c8a2417dbc7888c9b55710fbf6038c42",
-    "tests/test_lab_docker_stack.py": "cecdf34e29b16935ce0d3e9274e2d7bd73bededbb65147ae94c81f8f7f31096b",
-    "tests/test_lab_evidence.py": "5af4530ad7212220fb4ba94ecf791b6aab8ea130e39b859864c670683e91bab3",
-    "tests/test_validation_planner.py": "c402ccb1201dde6cc617dd74e199274a9f7974d9b3409f7fcc1961a8c853764e"
+  "source_sha256": [
+    {
+      "path": "deploy/helm/workspace-monitor/Chart.yaml",
+      "sha256": "5131e1b6f720201f5ed8cad0e0bf051382628862b166640e38cb18bcea095496"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/README.md",
+      "sha256": "ebd33de8db57b898dd4958b87a0ac7166329b82348ea0e40cb93493c739db081"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/_helpers.tpl",
+      "sha256": "ae63e3fc1d52b9d1c33e088df83e933c51d286f81eeec70113638c82c6be474e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/api.yaml",
+      "sha256": "70abb14f82e97f305445bbd82a445c7a04349ffbb15a134870f4162b32363eab"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/persistence.yaml",
+      "sha256": "72ce5f9a19f45fcb286c1d3f245c235f91d919be68e90004d05903e31122edaf"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/portal-config.yaml",
+      "sha256": "ee29b95e64078415c532e0eabac4aafac902c9be50b88b9dabe567ae3487d85e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/portal.yaml",
+      "sha256": "daa7a213a0edc1fa42dce02dfa9931a47089541b327f8b76a1bd74f34c35b34b"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/serviceaccounts.yaml",
+      "sha256": "1d22b1617ab0192f095acfff7b80e58f6643e822d19970835a2aa890101c9aa5"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/templates/services.yaml",
+      "sha256": "2f7ca65b5494561111b79e96e254502904ef9cb1e92c292e88f0db745603d168"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values-local.yaml",
+      "sha256": "a8a1f10dbdac01d423d156aa54d282a2e5c06c603c114500be5f0d5b37ee1f6e"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values.schema.json",
+      "sha256": "19a3970bb40640ac0fa266e38782b890150983ed3667eef30f30987cded274fe"
+    },
+    {
+      "path": "deploy/helm/workspace-monitor/values.yaml",
+      "sha256": "7ed2b34e44c73207b519c59079de527519aa882ab1b738cf482f11503e11ac43"
+    },
+    {
+      "path": "deployment/ENVIRONMENTS.md",
+      "sha256": "064e0b7f4cc15cb523c98faa21eaafc74b3b893f5046504fdcc6e11d8df784ee"
+    },
+    {
+      "path": "deployment/PORTAL_ROLLBACK.md",
+      "sha256": "8ff9c4b4b03723baaca0fd083eae285e0b3b2dc311b6daeecf84e4e1fb0bac25"
+    },
+    {
+      "path": "deployment/scripts/check-lab-evidence.py",
+      "sha256": "954e5525c55a02c867de74ee357f718c4f02158d7efbc07f4406c786f261af71"
+    },
+    {
+      "path": "deployment/scripts/deploy-lab-docker.sh",
+      "sha256": "fc151b090674a5297cb9ba728b4251eae7367289ab535b4cd2646354cea30246"
+    },
+    {
+      "path": "documentation/evidence/wm-sprint1-baseline-2026-11-25.json",
+      "sha256": "9aa129879b89ea4aefa7b24f9d97817e5a939842482a645f4acd4ce832f376c4"
+    },
+    {
+      "path": "documentation/evidence/wm-sprint1-final-application-2026-11-25.json",
+      "sha256": "e5a63077d8ffe920151d4bce0a0a0aabde2c4bc664208cd74461dc55ecdb998a"
+    },
+    {
+      "path": "documentation/evidence/wm-sprint1-wm13-local-2026-11-25.json",
+      "sha256": "6e129b65b9ad61a131bfbf411d4d79db4fd645fdcfdbef81364a526529db6771"
+    },
+    {
+      "path": "documentation/evidence/wm-sprint1-wm14-local-2026-11-25.json",
+      "sha256": "9492e16fe2cd28a14030e78b99a78270e6a7d57f057c03de93461596910a3660"
+    },
+    {
+      "path": "documentation/evidence/wm-sprint1-wm19-local-2026-11-25.json",
+      "sha256": "4d9a7723bec7a1fe8e40f539d6281652364adfa182e2b0d3ebdea879b3cb6292"
+    },
+    {
+      "path": "documentation/validation-provisioning-plan.md",
+      "sha256": "89c876e7b13c9367b24f7da02d36251c6dbf12fd13aa8e8dcaa5767ce249af47"
+    },
+    {
+      "path": "documentation/wm-sprint-1-implementation.md",
+      "sha256": "a5c667a60bfafa2acf36a8bd1692053eed02ace92937bd4ac0519f7a7cb92fb0"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "1c3f6ec04335e6aac3bd525178fa13b6a4df7f2bca7dbfcfb177bb27796b7a5e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "85611d167289a0c8825f81c98afbd8bdd0751e5347d881b6da10af8c2760558d"
+    },
+    {
+      "path": "scripts/check_application_helm.py",
+      "sha256": "a2842b972fc7f6fc6740d520333167f00101af1ce98fbdeded33ca3a1e96591a"
+    },
+    {
+      "path": "scripts/plan-validation-environment.py",
+      "sha256": "9f43d01ac8fa4b07094e8922ff79d636b87a0a1ee3c9536554db58752a368634"
+    },
+    {
+      "path": "src/lab_observability/validation_planner.py",
+      "sha256": "9434f817a9ed8e76a4eba46e45d3238ebd9979c5bbf92070c1dc13c2029bd269"
+    },
+    {
+      "path": "tests/fixtures/validation-environment-example.json",
+      "sha256": "645f3fb02df167a40cec7b3f33c2575c632818bd05ef8b00d06881c2fd67bc0a"
+    },
+    {
+      "path": "tests/test_application_helm.py",
+      "sha256": "9ebe957644550c05e41ef707ac8b08f20939d1d1034cf84a7382867c9067cb33"
+    },
+    {
+      "path": "tests/test_lab_compose_coexistence.py",
+      "sha256": "5cec220d900c9dde757d60afc0d5b7b1c8a2417dbc7888c9b55710fbf6038c42"
+    },
+    {
+      "path": "tests/test_lab_docker_stack.py",
+      "sha256": "cecdf34e29b16935ce0d3e9274e2d7bd73bededbb65147ae94c81f8f7f31096b"
+    },
+    {
+      "path": "tests/test_lab_evidence.py",
+      "sha256": "5af4530ad7212220fb4ba94ecf791b6aab8ea130e39b859864c670683e91bab3"
+    },
+    {
+      "path": "tests/test_validation_planner.py",
+      "sha256": "c402ccb1201dde6cc617dd74e199274a9f7974d9b3409f7fcc1961a8c853764e"
+    }
+  ],
+  "source_sha256_format": {
+    "version": 1,
+    "encoding": "path-sha256-records",
+    "entries": 34,
+    "original_map_canonical_sha256": "cc9df5ce692f855738dd6204e6b5abf26091d688d0d19bb82d7787e814467315",
+    "source_manifest_sha256_semantics": "original-run-manifest"
   }
 }
