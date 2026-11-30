@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T01:51:23.159342+00:00",
+  "scope": "WM Sprint 2 selected source guard contracts and hosted CI; native runtime acceptance is separate.",
+  "jira": {
+    "site": "https://cpqstudio.atlassian.net",
+    "board": 2,
+    "sprint": 79,
+    "stories": {
+      "WM-22": [
+        "WM-76",
+        "WM-77"
+      ],
+      "WM-27": [
+        "WM-86",
+        "WM-87"
+      ],
+      "WM-28": [
+        "WM-88",
+        "WM-89"
+      ]
+    },
+    "observedStatus": "All nine items To Do; sprint Future; this reconciliation made no tracker changes."
+  },
+  "mergedSource": {
+    "main": "c6fb36643b14ad0b3362d3e4e8a682916d68ad5c",
+    "tree": "5526cc22cbd6ff13d93a6015b3e8a941355f7d70",
+    "sourceSha256": "4c1e9500ba252264c015f27395303370e24b80ceae03825216102df0fc26f0ce",
+    "lockSha256": "d741b884fe999fe037e36982b4fb7876ba78657a7110a5dc4d64571966fa14c4",
+    "pullRequests": [
+      2,
+      3
+    ]
+  },
+  "mainHosted": {
+    "runID": 46335195857,
+    "url": "https://github.com/theartoftech/workspace/actions/runs/46335195857",
+    "event": "push",
+    "attempt": 1,
+    "result": "success",
+    "artifactID": 15339084275,
+    "artifactArchiveSha256": "4121d0d60a20c20ed32f40f06bfff18de5eade723acd63a9a02af62b480cf02a",
+    "retentionDays": 30,
+    "requiredGatesPassed": 15,
+    "tests": {
+      "application": 219,
+      "python": 193,
+      "server": 164
+    },
+    "coverage": {
+      "branches": 90.58,
+      "functions": 96.49,
+      "lines": 98.43,
+      "statements": 95.58
+    },
+    "securityCounts": {
+      "critical": 0,
+      "high": 0,
+      "highExcepted": 0,
+      "info": 0,
+      "licensesAllowed": 363,
+      "licensesBlocked": 0,
+      "licensesReviewRequired": 0,
+      "licensesReviewed": 1,
+      "low": 0,
+      "moderate": 7,
+      "packages": 364,
+      "secretFindings": 0
+    }
+  },
+  "finalPrHosted": {
+    "runID": 46331436096,
+    "url": "https://github.com/theartoftech/workspace/actions/runs/46331436096",
+    "head": "c1afeb2572374dd4ffa5592d6ca3fc3f5ab84767",
+    "testedMerge": "1f7a213fcb31cc92f2b336ef7393de63276a096c",
+    "result": "success"
+  },
+  "earlierManualPacket": {
+    "baselineHead": "843126a6ba64816c456b3fe089ce8a1b89215ecf",
+    "restorationHead": "563c60443a1c94db740f2cd82c28d60f3f813d9a",
+    "baselineAndRestoredTree": "df150a50bf443ce6558b773664bfa0c7f88436da",
+    "baselineSourceSha256": "e68384e815895379fcdf29d0ee4bfc14b20dea7972999d5bc942b8c2e7a385b0",
+    "cases": [
+      {
+        "case": "A1",
+        "runID": 46306048028,
+        "commit": "843126a6ba64816c456b3fe089ce8a1b89215ecf",
+        "result": "success",
+        "artifacts": 1
+      },
+      {
+        "case": "application",
+        "runID": 46309561759,
+        "commit": "6e551cdeeb48b8e4492702df0b784ba527001a72",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "coverage",
+        "runID": 46313240525,
+        "commit": "627c0b4f12b2d2313ef25b06540422063658213b",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "skipped",
+        "runID": 46313585036,
+        "commit": "dd0f4027a6bf81840066861084fe13449d0ac08b",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "missing",
+        "runID": 46313759254,
+        "commit": "24ed21922b92666c80ccd414e7ac4cb776d2f94f",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "stale",
+        "runID": 46313887849,
+        "commit": "3a3e92e8a300d0d968a459e00d060be7e96d1301",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "critical",
+        "runID": 46314294701,
+        "commit": "8a526b41014bba916176faf627501492fa9ee8c5",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "high",
+        "runID": 46314651160,
+        "commit": "c4cad37adb8e69fdff3c5070e5b165cbc002c9f3",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "license-block",
+        "runID": 46314975009,
+        "commit": "d33ed1ad5331a78ba7f9ac49f6d332402c88e603",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "license-review",
+        "runID": 46315387694,
+        "commit": "ccf273d342f1c89a2a49a5ef3c90e28cb12ccbe1",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "audit-unavailable",
+        "runID": 46316011238,
+        "commit": "4074a093ca3bff12529823a0f7140e3727ae9e5e",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "audit-malformed",
+        "runID": 46316518942,
+        "commit": "89ae0a8cea142d4130e1433fe6ad3dfa4392ef81",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "audit-incomplete",
+        "runID": 46317037820,
+        "commit": "3df0f2505b365ec2eed5936a77852251d598b270",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "audit-unclassified",
+        "runID": 46317526434,
+        "commit": "415a51714808e8c0b657fc23306f64afeaaabcec",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "secret",
+        "runID": 46317878827,
+        "commit": "814c80495c779ef1be27f16a8a684ecfeb96fad7",
+        "result": "failure",
+        "artifacts": 0
+      },
+      {
+        "case": "C1",
+        "runID": 46318476551,
+        "commit": "563c60443a1c94db740f2cd82c28d60f3f813d9a",
+        "result": "cancelled",
+        "artifacts": 0
+      },
+      {
+        "case": "D1",
+        "runID": 46318635832,
+        "commit": "563c60443a1c94db740f2cd82c28d60f3f813d9a",
+        "result": "success",
+        "artifacts": 1
+      }
+    ],
+    "limitation": "Each negative fixture has its own commit/tree. These historical probes are not relabeled as probes of merged main; C1 proves cancellation and zero artifacts, not inner-runner cleanup."
+  },
+  "licenseDecision": {
+    "policy": "security/ci-policy.json",
+    "dependency": "axe-core",
+    "version": "4.13.0",
+    "use": "Unmodified upstream local/CI accessibility testing only, with notices retained; no production browser/API dependency or development-tree/image publication.",
+    "reviewer": "Jeff Haynes",
+    "date": "2026-11-26",
+    "authority": "Explicit user approval of the stated test-only use; version/use/modification/distribution changes require new review.",
+    "highExceptions": 0
+  },
+  "reviewFixes": [
+    "Protected untracked runtime inputs excluded before stat/read/copy in both inventories.",
+    "Tracked sentinel contents scanned.",
+    "Completion-time exception expiry rechecked; backward clocks refuse."
+  ],
+  "reconciliation": {
+    "focusedLocalTests": 72,
+    "liveHostedRunsRechecked": 19,
+    "rawLogsRead": false,
+    "newDispatches": 0,
+    "remoteMutations": 0,
+    "jiraMutations": 0
+  },
+  "limits": [
+    "Seven Moderate findings remain report-only under accepted policy.",
+    "WM-29 branch protection and emergency-bypass administration are unselected and unchanged.",
+    "No native install/upgrade, Secret/RBAC enforcement, persistence/recovery, deployment or integrated certification is established.",
+    "npm dependency/signature scope does not certify OS/image CVEs, independent supporting charts, binary documents or historical Git content.",
+    "Jira completion and sprint lifecycle actions require separate instructions."
+  ]
+}
