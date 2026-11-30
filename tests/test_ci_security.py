@@ -5,9 +5,10 @@ import io
 import json
 import os
 import sys
+import subprocess
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Mapping, Sequence, cast
 from unittest.mock import patch
@@ -374,6 +375,69 @@ class SecurityExecutionTests(unittest.TestCase):
         (self.root / "src/example.ts").unlink()
         (self.root / "src/example.ts").symlink_to(self.root / "package.json")
         self.assertEqual(self.check(FakeRunner())["status"], "blocked")
+
+    def test_nested_private_inputs_are_skipped_before_stat_or_read(self) -> None:
+        paths = ("server/secrets/token", "server/runtime/token", "server/client.pem", "server/.ENV.local", "server/SECRETS/token", "server/keys/client.P12", "server/secrets/.gitkeep")
+        class PrivateRunner(FakeRunner):
+            tracked_private: bool = False
+            def run(self, arguments: Sequence[str], cwd: Path, environment: Mapping[str, str]) -> CommandResult:
+                result = super().run(arguments, cwd, environment)
+                if arguments[0] == "git" and ("--others" in arguments or self.tracked_private):
+                    return CommandResult(0, result.stdout + "\0".join(paths) + "\0", "")
+                return result
+        # These paths deliberately do not exist: touching stat/content would fail.
+        self.assertEqual(self.check(PrivateRunner())["status"], "passed")
+        from scripts import ci_validation as ci
+        def command(arguments: tuple[str, ...], *, cwd: Path, timeout: int = 900) -> subprocess.CompletedProcess[str]:
+            result = PrivateRunner().run(arguments, cwd, {})
+            return subprocess.CompletedProcess(arguments, result.returncode, result.stdout, result.stderr)
+        with patch.object(ci, "run_command", side_effect=command):
+            selected = {item.relative_to(self.root.resolve()).as_posix() for item in ci.source_files(self.root)}
+        self.assertFalse(set(paths) & selected)
+        runner = PrivateRunner(); runner.tracked_private = True
+        self.assertIn("secret-inventory-protected", cast(list[str], self.check(runner)["reasons"]))
+
+    def test_tracked_sentinel_content_reaches_the_signature_scanner(self) -> None:
+        name = "probes/internal/data/.gitkeep"
+        path = self.root / name; path.parent.mkdir(parents=True)
+        canary = "generated-private-sentinel-" + os.urandom(12).hex()
+        class SentinelRunner(FakeRunner):
+            def run(self, arguments: Sequence[str], cwd: Path, environment: Mapping[str, str]) -> CommandResult:
+                if arguments[0] == "git":
+                    result = super().run(arguments, cwd, environment)
+                    return CommandResult(0, result.stdout + name + "\0", "")
+                if "dir" in arguments:
+                    snapshot = Path(arguments[arguments.index("dir") + 1]) / name
+                    if not snapshot.is_file():
+                        raise SecurityError("sentinel-not-scanned")
+                    if snapshot.read_text() == canary:
+                        self.secret_findings = [{"Secret": canary, "Match": canary, "File": name, "RuleID": "generated"}]
+                        self.secret_exit = 1
+                return super().run(arguments, cwd, environment)
+        for value in ("", "\n", canary):
+            path.write_text(value)
+            report = self.check(SentinelRunner())
+            self.assertEqual(report["status"], "blocked" if value == canary else "passed")
+            if value == canary:
+                self.assertIn("secret-policy-blocked", cast(list[str], report["reasons"]))
+            self.assertNotIn(canary, json.dumps(report))
+
+    def test_exception_must_remain_valid_until_completion(self) -> None:
+        start = datetime(2026, 11, 29, tzinfo=timezone.utc)
+        exception: dict[str, object] = {"dependency": "fixture-runtime", "version": "1.0.0", "advisory": "12345", "owner": "generated owner", "ownerAccepted": True, "acceptedOn": "2026-11-25", "exposure": "Generated test", "compensatingControl": "Generated isolation", "expiresAt": (start + timedelta(seconds=30)).isoformat(), "knownExploited": False, "credentialExposure": False, "remotelyExploitableApplication": False}
+        (self.root / "security/ci-policy.json").write_text(json.dumps({"schemaVersion": 1, "licenseReviews": [], "highExceptions": [exception]}))
+        for elapsed in (10, 30, 60, -1):
+            runner = FakeRunner(audit_document("high")); runner.audit_exit = 1
+            with self.subTest(elapsed=elapsed), patch("lab_observability.ci_security.datetime", wraps=datetime) as clock:
+                clock.now.side_effect = [start, start + timedelta(seconds=elapsed)]
+                report = self.check(runner)
+            self.assertEqual(report["status"], "passed" if elapsed == 10 else "blocked")
+        runner = FakeRunner(audit_document("high")); runner.audit_exit = 1
+        with patch("lab_observability.ci_security.datetime", wraps=datetime) as clock:
+            clock.now.side_effect = [start + timedelta(days=1), start + timedelta(days=1, seconds=60)]
+            report = run_security(self.root, runner, lambda: self.source, now=start)
+        self.assertEqual(report["status"], "blocked")
+        self.assertIn("high-exception-expired", cast(list[str], report["reasons"]))
 
     def test_untracked_protected_runtime_is_excluded_before_any_content_read(self) -> None:
         class RuntimeRunner(FakeRunner):

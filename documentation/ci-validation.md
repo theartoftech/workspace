@@ -14,7 +14,7 @@ Hosted context must identify this repository, an accepted event/ref, GitHub-host
 
 `source_files` hashes current bytes and executable mode bits of tracked and eligible nonignored new source beneath `.github`, `web`, `server`, `shared`, `src`, `scripts`, `tests`, `deploy`, `deployment`, `catalog`, `probes` and `security`, plus root JSON/TypeScript/JavaScript/TOML/HTML and Docker/Git exclusion files. Filenames are length-delimited before content hashes. Changes to dirty/new source or security review policy change the identity. It verifies the identity again after all gates.
 
-Untracked environment/runtime/credential/SQLite/generated output is excluded before reading; protected tracked input causes a fixed refusal. Reviewed `.env.example`/`.env.sample` templates, empty `.gitkeep` sentinels and application source under `web/src/data` remain eligible. Root documentation/Word files are outside the tested executable-source digest; the separate security inventory scans eligible textual documentation. No user file is deleted or excluded from Git by these rules.
+Untracked environment/runtime/credential/SQLite/generated output is excluded before reading; protected tracked input causes a fixed refusal. Reviewed `.env.example`/`.env.sample` templates, tracked `.gitkeep` sentinels (whose contents remain signature-scanned) and application source under `web/src/data` remain eligible. Root documentation/Word files are outside the tested executable-source digest; the separate security inventory scans eligible textual documentation. No user file is deleted or excluded from Git by these rules.
 
 ## Disposable image boundary
 

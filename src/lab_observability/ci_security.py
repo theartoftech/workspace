@@ -339,14 +339,20 @@ def _inventory(root: Path, runner: Runner, environment: Mapping[str, str]) -> tu
             raise SecurityError("secret-inventory-invalid")
         # Signature coverage is repository text/source, including documentation. Binary
         # media and Word documents/owner locks are explicitly outside that contract.
+        lower_name = path.name.lower()
+        parts = {part.lower() for part in path.parts}
+        protected = (bool(parts & {"node_modules", ".git", "runtime-secrets", "runtime", "secrets", "dist", "dist-server", "coverage", "__pycache__"})
+                     or ("data" in parts and path.parts[:3] != ("web", "src", "data"))
+                     or (lower_name.startswith(".env") and not lower_name.endswith((".example", ".sample")))
+                     or lower_name.endswith((".sqlite", ".sqlite-wal", ".sqlite-shm", ".db", ".db-wal", ".db-shm", ".key", ".pem", ".p12", ".pfx", ".tsbuildinfo", ".pyc")))
+        if protected:
+            if name not in tracked:
+                continue
+            # Tracked sentinels are source inputs, including their contents.
+            if path.name != ".gitkeep":
+                raise SecurityError("secret-inventory-protected")
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".docx"}:
             continue
-        runtime_prefixes = ("deploy/compose/lab-observability/data/", "deploy/compose/lab-observability/secrets/", "probes/internal/data/", "probes/external/data/", "server/data/", "runtime/")
-        protected = any(part in {"node_modules", ".git", "runtime-secrets"} for part in path.parts) or name.startswith(runtime_prefixes) or (path.name.startswith(".env") and not path.name.endswith(".example")) or path.suffix in {".sqlite", ".db", ".sqlite-wal", ".sqlite-shm"}
-        if protected:
-            if path.name == ".gitkeep" or name not in tracked:
-                continue
-            raise SecurityError("secret-inventory-protected")
         if absolute.is_symlink() or any(parent.is_symlink() for parent in absolute.parents) or not absolute.is_file():
             raise SecurityError("secret-inventory-invalid")
         size += absolute.stat().st_size
@@ -380,7 +386,8 @@ def run_security(root: Path, runner: Runner, source_identity: Callable[[], str],
         dependencies = load_dependencies(lock_source)
         counts["packages"] = len(dependencies)
         policy_source = _read(root / "security/ci-policy.json")
-        policy = load_policy(policy_source, now or datetime.now(timezone.utc))
+        started_at = datetime.now(timezone.utc)
+        policy = load_policy(policy_source, now or started_at)
         configuration = tomllib.loads(_read(root / "security/gitleaks.toml"))
         if set(configuration) != {"title", "extend"} or configuration["title"] != "Workspace Monitor repository signatures" or _object(cast(object, configuration["extend"])) != {"useDefault": True} or _object(cast(object, configuration["extend"])).get("useDefault") is not True:
             raise SecurityError("secret-policy-invalid")
@@ -442,6 +449,12 @@ def run_security(root: Path, runner: Runner, source_identity: Callable[[], str],
                 raise SecurityError("source-identity-drift")
         if _sha(source_identity()) != source_sha or hashlib.sha256(_read(root / "package-lock.json").encode("utf-8")).hexdigest() != lock_sha or _read(root / "security/ci-policy.json") != policy_source:
             raise SecurityError("source-identity-drift")
+        finished_at = datetime.now(timezone.utc)
+        if finished_at < started_at:
+            raise SecurityError("policy-clock-invalid")
+        # Preserve the optional reference-time override while advancing it by
+        # actual elapsed time; it must not freeze expiry for a long scan.
+        load_policy(policy_source, now + (finished_at - started_at) if now is not None else finished_at)
     except SecurityError as error:
         reasons.append(error.code)
     except (OSError, ValueError, UnicodeError, RecursionError):
